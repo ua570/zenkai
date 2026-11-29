@@ -547,6 +547,132 @@
       color: #1b140c;
       box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent);
     }
+
+    /* ===== EINLEITUNG ===== */
+
+    .intro p {
+      max-width: 62ch;
+    }
+
+    .intro .lead {
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .intro .facts,
+    .intro .checks {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .intro .facts li,
+    .intro .checks li {
+      position: relative;
+      max-width: 62ch;
+      padding-left: 24px;
+    }
+
+    .intro .facts li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 0.1em;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .intro .checks {
+      margin-bottom: 12px;
+    }
+
+    .intro .checks li::before {
+      content: "✓";
+      position: absolute;
+      left: 2px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .join {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .join h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .join p:last-of-type {
+      margin-bottom: 14px;
+    }
+
+    .join .call {
+      margin-top: 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .join-link {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #1b140c;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .join-link:hover {
+      filter: brightness(1.1);
+    }
+
+    .join-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ===== HANDYANSICHT ===== */
+    @media (max-width: 480px) {
+      .village {
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+      }
+
+      .intro .lead {
+        font-size: 1.1rem;
+      }
+
+      .join {
+        padding: 16px;
+      }
+
+      .join-link {
+        display: block;
+        padding: 12px 16px;
+        text-align: center;
+      }
+
+      .card-badge {
+        top: 6px;
+        right: 6px;
+        padding: 2px 8px;
+        font-size: 0.66rem;
+      }
+
+      .detail {
+        padding: 16px;
+      }
+    }
   </style>
 </head>
 
@@ -561,24 +687,52 @@
     </div>
     <h1>Unsere Chars im Zenkai Naruto RP</h1>
 
-    <p>
-      Hey, danke für deinen Besuch! Wir spielen das Naruto-RP „Zenkai“,
-      in dem wir leben, zur Akademie gehen und uns mit vielen anderen
-      Spielern verbünden oder verfeinden. Unser Dorf ist dabei Sunagakure.
-      Es kann alles passieren und wir sind selbst gespannt!
-    </p>
+    <section class="intro">
+      <p class="lead">Willkommen in Sunagakure!</p>
 
-    <p>
-      Wenn ihr euch auch bewerben wollt, schaut auf der Homepage und
-      im Discord vorbei:
-      <a
-        href="https://zenkai-rp.de/guide"
-        target="_blank"
-        rel="noopener noreferrer"
-      >zenkai-rp.de/guide</a>.
-      Ihr müsst dafür das Regelwerk und die Lore beherrschen und einen
-      Charakter mit Hintergrundgeschichte schreiben :)
-    </p>
+      <p>
+        Hier schreiben wir unsere Geschichte im Naruto-RP „Zenkai“, mitten
+        im Dorf des Sandes. Niemand weiß, wohin der Wüstenwind sie als
+        Nächstes weht.
+      </p>
+
+      <ul class="facts">
+        <li>
+          <strong>Vom Schulbank-Ninja zum Shinobi:</strong>
+          Wir lernen an der Akademie, trainieren und stellen uns den Prüfungen.
+        </li>
+        <li>
+          <strong>Gemeinsam stärker:</strong>
+          Wir knüpfen Freundschaften und Bündnisse mit vielen anderen Spielern.
+        </li>
+        <li>
+          <strong>Alles ist offen:</strong>
+          Kein Drehbuch, jede Entscheidung zählt, und wir sind selbst
+          gespannt, wohin uns der Sand trägt.
+        </li>
+      </ul>
+
+      <div class="join">
+        <h3>Dein Weg nach Sunagakure beginnt hier</h3>
+        <p>Das brauchst du für deine Bewerbung:</p>
+        <ul class="checks">
+          <li>das Regelwerk sicher beherrschen</li>
+          <li>die Lore kennen und beherrschen</li>
+          <li>einen eigenen Charakter mit Hintergrundgeschichte schreiben</li>
+        </ul>
+        <p>Alle Infos findest du auf zenkai-rp.de und im Discord.</p>
+        <p class="call">
+          Schließe dich Sunagakure an und kämpfe an unserer Seite für den
+          Frieden, gegen alle, die ihn bedrohen!
+        </p>
+        <a
+          class="join-link"
+          href="https://zenkai-rp.de/guide"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Zum Bewerbungs-Guide →</a>
+      </div>
+    </section>
 
     <p class="muted">
       Klick unten auf einen Charakter, um mehr über ihn zu erfahren.
