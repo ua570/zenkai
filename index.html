@@ -7,15 +7,15 @@
 
   <style>
     :root {
-      --bg: #0f1117;
-      --card: #1a1d27;
-      --text: #e8e9ee;
-      --muted: #9aa0b2;
-      --accent: #ff8a3d;
+      --bg: #16110c;
+      --card: #231a12;
+      --text: #f4eadb;
+      --muted: #b8a68c;
+      --accent: #e8a24f;
       --twitch: #bf94ff;
       --ok: #4ade80;
       --wait: #fbbf24;
-      --line: #2a2f3f;
+      --line: #3b2e21;
     }
 
     * {
@@ -24,7 +24,10 @@
 
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(900px 420px at 50% -80px, rgba(232, 162, 79, 0.20), transparent 70%),
+        linear-gradient(180deg, transparent 60%, rgba(232, 162, 79, 0.06)),
+        var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
@@ -102,7 +105,7 @@
     .thumb {
       aspect-ratio: 3 / 4;
       width: 100%;
-      background: #252938;
+      background: #2e231a;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -169,7 +172,7 @@
       width: 100%;
       max-height: 480px;
       object-fit: contain;
-      background: #252938;
+      background: #2e231a;
       border-radius: 10px;
       margin-bottom: 16px;
     }
@@ -177,7 +180,7 @@
     .detail .placeholder {
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: #252938;
+      background: #2e231a;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -239,7 +242,7 @@
     }
 
     .bogen .bogen-card {
-      background: #141720;
+      background: #1b140d;
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 16px;
@@ -385,7 +388,7 @@
     .bogen .chip {
       padding: 5px 12px;
       border-radius: 8px;
-      background: #202431;
+      background: #2b2015;
       border: 1px solid var(--line);
       font-size: 0.9rem;
     }
@@ -427,11 +430,135 @@
       margin: 0;
       padding-left: 18px;
     }
+
+    /* ===== SUNAGAKURE-LOOK ===== */
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .village {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .village svg {
+      flex: none;
+      width: 26px;
+      height: 26px;
+    }
+
+    .village::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--line), transparent);
+    }
+
+    /* Karten in der Farbe der Chakra-Natur */
+    .card {
+      --el: var(--accent);
+      border-color: color-mix(in srgb, var(--el) 30%, transparent);
+    }
+
+    .card:hover,
+    .card:focus-within {
+      border-color: var(--el);
+      box-shadow: 0 8px 28px color-mix(in srgb, var(--el) 22%, transparent);
+    }
+
+    .thumb {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--el, var(--accent)) 30%, transparent), transparent 72%),
+        #2e231a;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--el);
+      background: rgba(22, 17, 12, 0.82);
+      color: var(--el);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .detail {
+      border-top: 3px solid var(--el, var(--accent));
+    }
+
+    .detail h2 {
+      color: var(--el, var(--text));
+    }
+
+    /* Rang-Leiste D bis S */
+    .bogen .rank {
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
+
+    .bogen .scale {
+      display: flex;
+      gap: 4px;
+    }
+
+    .bogen .scale span {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .bogen .scale span.on {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
+    }
+
+    .bogen .scale span.cur {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #1b140c;
+      box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent);
+    }
   </style>
 </head>
 
 <body>
   <main class="wrap">
+    <div class="village">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>
+        <path d="M9.5 18.5h5"/>
+      </svg>
+      <span>Sunagakure · Dorf des Sandes</span>
+    </div>
     <h1>Unsere Chars im Zenkai Naruto RP</h1>
 
     <p>
@@ -487,10 +614,10 @@
         // Einzelne Jutsu stehen bewusst nicht drin, nur Natur und Rang.
         bogen: {
           alter: 9,
-          rang: "bestätigter Genin",
+          rang: "Bestätigter Genin",
           kampfkunst: "Taijutsu",
           chakra: "futon",
-          kekkeiGenkai: null,
+          kekkeiGenkai: { name: "Futon", rang: "C" },
           pruefungen: [
             { name: "Genin-Prüfung", status: "done" },
             { name: "Bestätigter Genin", status: "done" }
@@ -526,7 +653,7 @@
         ],
         bogen: {
           alter: 8,
-          rang: "bestätigter Genin",
+          rang: "Bestätigter Genin",
           kampfkunst: "Kenjutsu",
           chakra: "raiton",
           kekkeiGenkai: { name: "Deiton", rang: "D" },
@@ -613,9 +740,22 @@
       return line;
     }
 
+    const ELEMENTS = {
+      katon:  { name: "Katon",  label: "Feuer",  kanji: "火", color: "#ff6a3d" },
+      suiton: { name: "Suiton", label: "Wasser", kanji: "水", color: "#3da5ff" },
+      futon:  { name: "Futon",  label: "Wind",   kanji: "風", color: "#6ee7b7" },
+      raiton: { name: "Raiton", label: "Blitz",  kanji: "雷", color: "#fde047" },
+      doton:  { name: "Doton",  label: "Erde",   kanji: "土", color: "#c08a5a" }
+    };
+
     characters.forEach((character) => {
       const card = document.createElement("article");
       card.className = "card";
+
+      const nature = ELEMENTS[character.bogen && character.bogen.chakra];
+      if (nature) {
+        card.style.setProperty("--el", nature.color);
+      }
 
       const button = document.createElement("button");
       button.type = "button";
@@ -629,6 +769,13 @@
       const thumb = document.createElement("div");
       thumb.className = "thumb";
       thumb.appendChild(createImage(character, "", "muted"));
+
+      if (character.bogen) {
+        const badge = document.createElement("span");
+        badge.className = "card-badge";
+        badge.textContent = character.bogen.rang;
+        thumb.appendChild(badge);
+      }
 
       const name = document.createElement("span");
       name.className = "card-name";
@@ -646,14 +793,6 @@
     });
 
     // ===== CHARAKTERBOGEN =====
-
-    const ELEMENTS = {
-      katon:  { name: "Katon",  label: "Feuer",  kanji: "火", color: "#ff6a3d" },
-      suiton: { name: "Suiton", label: "Wasser", kanji: "水", color: "#3da5ff" },
-      futon:  { name: "Futon",  label: "Wind",   kanji: "風", color: "#6ee7b7" },
-      raiton: { name: "Raiton", label: "Blitz",  kanji: "雷", color: "#fde047" },
-      doton:  { name: "Doton",  label: "Erde",   kanji: "土", color: "#c08a5a" }
-    };
 
     function el(tag, className, text) {
       const node = document.createElement(tag);
@@ -705,6 +844,25 @@
       return wrap;
     }
 
+    const RANKS = ["D", "C", "B", "A", "S"];
+
+    function rankScale(rang) {
+      const scale = el("div", "scale");
+      const current = RANKS.indexOf(rang);
+
+      scale.setAttribute("role", "img");
+      scale.setAttribute("aria-label", rang + "-Rang");
+
+      RANKS.forEach((letter, index) => {
+        let cls = "";
+        if (current >= 0 && index <= current) cls = "on";
+        if (index === current) cls = "on cur";
+        scale.appendChild(el("span", cls, letter));
+      });
+
+      return scale;
+    }
+
     function trainingRows(list) {
       const fragment = document.createDocumentFragment();
 
@@ -718,7 +876,7 @@
         const chips = el("div", "chips");
 
         if (entry.rang) {
-          chips.appendChild(el("span", "chip rang", entry.rang + "-Rang"));
+          chips.appendChild(rankScale(entry.rang));
         } else {
           chips.appendChild(el("span", "muted", "Noch kein Training"));
         }
@@ -810,6 +968,13 @@
       }
 
       detailEl.replaceChildren();
+
+      const nature = ELEMENTS[character.bogen && character.bogen.chakra];
+      if (nature) {
+        detailEl.style.setProperty("--el", nature.color);
+      } else {
+        detailEl.style.removeProperty("--el");
+      }
 
       const backButton = document.createElement("button");
       backButton.type = "button";
