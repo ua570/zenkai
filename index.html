@@ -840,6 +840,33 @@
         animation: none;
       }
     }
+
+    /* Missionen nach Rang */
+    .bogen .mission-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .bogen .mission-group:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .bogen .mission-group:last-child {
+      padding-bottom: 0;
+    }
+
+    .bogen .mission-group .chip.rang {
+      flex: none;
+    }
+
+    .bogen .mission-group .list {
+      margin: 0;
+      padding-left: 18px;
+    }
   </style>
 </head>
 
@@ -934,6 +961,7 @@
         // training: rang "D", "C" ... oder null = noch kein Training
         // kekkeiGenkai: null = keines, sonst { name, rang, dorf, stil }
         // stil: "nebel" oder "schlamm" (Effekt auf Karte und Panel), weglassen = kein Effekt
+        // missionen: nach Rang gruppiert, mit D, C, B, A oder S (leere Ränge einfach weglassen)
         // Einzelne Jutsu stehen bewusst nicht drin, nur Natur und Rang.
         bogen: {
           alter: 9,
@@ -961,7 +989,10 @@
             { name: "Taijutsu", rang: "C" }
           ],
           spezialisierung: "Heiler",
-          missionen: ["Affenjagd", "2x Aufräumen der Stadt"]
+          missionen: {
+            D: ["Affenjagd", "2x Aufräumen der Stadt"],
+            C: ["Materialsuche im Windreich"]
+          }
         }
       },
       {
@@ -1002,7 +1033,10 @@
             { name: "Kenjutsu", rang: "C" }
           ],
           spezialisierung: "Jäger",
-          missionen: ["Affenjagd", "2x Aufräumen der Stadt"]
+          missionen: {
+            D: ["Affenjagd", "2x Aufräumen der Stadt"],
+            C: ["Materialsuche im Windreich"]
+          }
         }
       }
     ];
@@ -1279,15 +1313,25 @@
         : el("span", "muted", "Noch offen");
       root.appendChild(bogenCard("Spezialisierung", special));
 
-      // Missionen
-      let missions;
-      if (data.missionen.length === 0) {
-        missions = el("span", "muted", "Noch keine Einträge");
-      } else {
-        missions = el("ul", "list");
-        data.missionen.forEach((mission) => {
-          missions.appendChild(el("li", "", mission));
+      // Missionen, nach Rang gruppiert (höchster Rang zuerst)
+      const missions = el("div", "missions");
+      let hasMissions = false;
+      [...RANKS].reverse().forEach((rank) => {
+        const list = (data.missionen && data.missionen[rank]) || [];
+        if (list.length === 0) {
+          return;
+        }
+        hasMissions = true;
+        const group = el("div", "mission-group");
+        const ul = el("ul", "list");
+        list.forEach((mission) => {
+          ul.appendChild(el("li", "", mission));
         });
+        group.append(el("span", "chip rang", rank + "-Rang"), ul);
+        missions.appendChild(group);
+      });
+      if (!hasMissions) {
+        missions.appendChild(el("span", "muted", "Noch keine Einträge"));
       }
       root.appendChild(bogenCard("Missionen", missions));
 
