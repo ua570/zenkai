@@ -673,6 +673,173 @@
         padding: 16px;
       }
     }
+
+    /* ===== KEKKEI GENKAI: NEBEL UND SCHLAMM ===== */
+
+    .bogen .kg-dorf {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Ganzes Panel */
+    .detail.fx-nebel,
+    .detail.fx-schlamm {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .detail.fx-nebel > *,
+    .detail.fx-schlamm > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .detail.fx-nebel::before,
+    .detail.fx-schlamm::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .detail.fx-nebel {
+      background: linear-gradient(180deg, color-mix(in srgb, #9fc4d6 9%, var(--card)), var(--card) 320px);
+    }
+
+    .detail.fx-nebel::before {
+      inset: -20% -40%;
+      opacity: 0.55;
+      background:
+        radial-gradient(38% 14% at 18% 12%, rgba(210, 230, 242, 0.22), transparent 70%),
+        radial-gradient(42% 16% at 78% 38%, rgba(200, 225, 240, 0.16), transparent 70%),
+        radial-gradient(40% 14% at 30% 70%, rgba(215, 232, 244, 0.14), transparent 70%),
+        radial-gradient(44% 16% at 85% 92%, rgba(205, 228, 242, 0.16), transparent 70%);
+      animation: nebel-drift 28s ease-in-out infinite alternate;
+    }
+
+    .detail.fx-schlamm {
+      background: linear-gradient(180deg, color-mix(in srgb, #8a6a3d 12%, var(--card)), var(--card) 320px);
+    }
+
+    .detail.fx-schlamm::before {
+      inset: 0;
+      background:
+        radial-gradient(90% 26% at 50% 106%, rgba(110, 78, 40, 0.38), transparent 70%),
+        radial-gradient(40% 12% at 12% 6%, rgba(120, 86, 46, 0.12), transparent 70%);
+    }
+
+    /* Karte: Nebelversteck (Futton) */
+    .bogen .bogen-card.fx-nebel {
+      --accent: #9fd0e8;
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(159, 208, 232, 0.45);
+      background: linear-gradient(135deg, #1c2a35, #141d26);
+    }
+
+    .bogen .bogen-card.fx-nebel > *,
+    .bogen .bogen-card.fx-schlamm > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bogen .bogen-card.fx-nebel h3 {
+      color: #bcd9e8;
+    }
+
+    .bogen .bogen-card.fx-nebel::before,
+    .bogen .bogen-card.fx-nebel::after {
+      content: "";
+      position: absolute;
+      inset: -30% -40%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bogen .bogen-card.fx-nebel::before {
+      background:
+        radial-gradient(34% 32% at 18% 55%, rgba(225, 240, 250, 0.30), transparent 70%),
+        radial-gradient(30% 28% at 62% 30%, rgba(210, 232, 246, 0.24), transparent 70%);
+      animation: nebel-drift 16s ease-in-out infinite alternate;
+    }
+
+    .bogen .bogen-card.fx-nebel::after {
+      background:
+        radial-gradient(32% 30% at 80% 68%, rgba(225, 240, 250, 0.26), transparent 70%),
+        radial-gradient(28% 26% at 40% 85%, rgba(205, 228, 244, 0.20), transparent 70%);
+      animation: nebel-drift 23s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes nebel-drift {
+      from { transform: translateX(-9%); }
+      to { transform: translateX(9%); }
+    }
+
+    /* Karte: Schlammversteck (Deiton) */
+    .bogen .bogen-card.fx-schlamm {
+      --accent: #d6a463;
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(168, 120, 62, 0.5);
+      background: linear-gradient(170deg, #2b2013, #1c140b);
+    }
+
+    .bogen .bogen-card.fx-schlamm h3 {
+      color: #d9b98a;
+    }
+
+    .bogen .bogen-card.fx-schlamm::before,
+    .bogen .bogen-card.fx-schlamm::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bogen .bogen-card.fx-schlamm::before {
+      background:
+        radial-gradient(70% 55% at 50% 118%, rgba(122, 84, 40, 0.65), transparent 72%),
+        radial-gradient(40% 30% at 12% 100%, rgba(96, 64, 30, 0.5), transparent 70%);
+      animation: schlamm-wobble 7s ease-in-out infinite alternate;
+    }
+
+    .bogen .bogen-card.fx-schlamm::after {
+      opacity: 0.5;
+      background-image:
+        radial-gradient(circle, rgba(214, 164, 99, 0.45) 0 3px, transparent 4px),
+        radial-gradient(circle, rgba(214, 164, 99, 0.35) 0 2px, transparent 3px),
+        radial-gradient(circle, rgba(214, 164, 99, 0.40) 0 4px, transparent 5px);
+      background-size: 90px 120px, 140px 160px, 200px 140px;
+      background-position: 0 0, 40px 30px, 70px 10px;
+      animation: schlamm-blubb 9s linear infinite;
+    }
+
+    @keyframes schlamm-wobble {
+      from { transform: translateY(0) scaleY(1); }
+      to { transform: translateY(-4%) scaleY(1.06); }
+    }
+
+    @keyframes schlamm-blubb {
+      to { background-position: 0 -120px, 40px -130px, 70px -130px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .detail.fx-nebel::before,
+      .bogen .bogen-card.fx-nebel::before,
+      .bogen .bogen-card.fx-nebel::after,
+      .bogen .bogen-card.fx-schlamm::before,
+      .bogen .bogen-card.fx-schlamm::after {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
@@ -692,7 +859,7 @@
 
       <p>
         Hier schreiben wir unsere Geschichte im Naruto-RP „Zenkai“, mitten
-        im Dorf des Sandes. Niemand weiß, wohin der Wüstenwind uns als
+        im Dorf des Sandes. Niemand weiß, wohin der Wüstenwind sie als
         Nächstes weht.
       </p>
 
@@ -757,21 +924,23 @@
         twitch: "https://www.twitch.tv/aligelbrot",
         image: "images/shishiro.png",
         story: [
-          "Shishiro Norimatsu ist der ältere Sohn der Familie Norimatsu. Schon früh wurde er von seinem Vater zu Disziplin, Höflichkeit und Verantwortungsbewusstsein erzogen. Als ältester Sohn lernte er, seine eigenen Bedürfnisse zurückzustellen und den Erwartungen seiner Familie gerecht zu werden.",
-          "Seit dem Verlust seiner Eltern trägt Shishiro die Verantwortung für seinen jüngeren Bruder Sora. Pflichtbewusst und mit einem ausgeprägten Gerechtigkeitssinn versucht er, seiner neuen Rolle gerecht zu werden. Doch hinter seiner zurückhaltenden Art steckt auch jemand, der lernen muss, nicht jede Last allein tragen zu wollen."
+          "Shishiro Norimatsu ist der ältere Sohn der Familie Norimatsu. Sein Vater, ein bodenständiger Handwerker, erzog ihn früh zu Disziplin, Höflichkeit und Verantwortungsbewusstsein. Während sein Bruder über die Dächer zog, saß Shishiro über seinen Büchern und lernte, die eigenen Wünsche zurückzustellen und den Erwartungen seiner Familie gerecht zu werden.",
+          "Der Krieg nahm ihm seine Eltern: Seine Mutter, Köchin im Lazarett, fiel bei einem Angriff auf das Zeltlager, sein Vater an einer anderen Front. Seitdem trägt Shishiro die Verantwortung für seinen jüngeren Bruder Sora und versucht, ihm Bruder und Vater zugleich zu sein. Hinter seiner zurückhaltenden, höflichen Art steckt jemand mit einem ausgeprägten Gerechtigkeitssinn, der lernen muss, nicht jede Last allein tragen zu wollen.",
+          "An der Akademie ist er inzwischen bestätigter Genin. Als Heiler will er dafür sorgen, dass seine Freunde im Ernstfall nicht allein dastehen, und eines Tages möchte er selbst Sensei werden. Schon jetzt gibt er sein Wissen an jüngere Schüler weiter und zeigt ihnen, wie sie ihre Techniken richtig einsetzen."
         ],
         // Charakterbogen: hier pflegst du die Daten.
         // chakra: null = noch offen, sonst "katon", "suiton", "futon", "raiton" oder "doton"
         // status bei Prüfungen: "done" oder "pending"
         // training: rang "D", "C" ... oder null = noch kein Training
-        // kekkeiGenkai: null = keines, sonst { name: "Deiton", rang: "D" }
+        // kekkeiGenkai: null = keines, sonst { name, rang, dorf, stil }
+        // stil: "nebel" oder "schlamm" (Effekt auf Karte und Panel), weglassen = kein Effekt
         // Einzelne Jutsu stehen bewusst nicht drin, nur Natur und Rang.
         bogen: {
           alter: 9,
           rang: "Bestätigter Genin",
           kampfkunst: "Taijutsu",
           chakra: "futon",
-          kekkeiGenkai: { name: "Futton", rang: "C" },
+          kekkeiGenkai: { name: "Futton", rang: "C", dorf: "Nebelversteck", stil: "nebel" },
           pruefungen: [
             { name: "Genin-Prüfung", status: "done" },
             { name: "Bestätigter Genin", status: "done" }
@@ -810,7 +979,7 @@
           rang: "Bestätigter Genin",
           kampfkunst: "Kenjutsu",
           chakra: "raiton",
-          kekkeiGenkai: { name: "Deiton", rang: "C" },
+          kekkeiGenkai: { name: "Deiton", rang: "D", dorf: "Schlammversteck", stil: "schlamm" },
           pruefungen: [
             { name: "Genin-Prüfung", status: "done" },
             { name: "Bestätigter Genin", status: "done" }
@@ -1057,11 +1226,23 @@
       // Chakra-Natur
       root.appendChild(bogenCard("Chakra-Natur", chakraBlock(data.chakra)));
 
-      // Kekkei Genkai
-      const kekkei = data.kekkeiGenkai
-        ? trainingRows([data.kekkeiGenkai])
-        : el("span", "muted", "Keines");
-      root.appendChild(bogenCard("Kekkei Genkai", kekkei));
+      // Kekkei Genkai (mit Nebel- oder Schlamm-Effekt)
+      const kg = data.kekkeiGenkai;
+      let kekkeiCard;
+      if (kg) {
+        const body = el("div", "kg-body");
+        body.appendChild(trainingRows([kg]));
+        if (kg.dorf) {
+          body.appendChild(el("span", "kg-dorf", kg.dorf));
+        }
+        kekkeiCard = bogenCard("Kekkei Genkai", body);
+        if (kg.stil) {
+          kekkeiCard.classList.add("fx-" + kg.stil);
+        }
+      } else {
+        kekkeiCard = bogenCard("Kekkei Genkai", el("span", "muted", "Keines"));
+      }
+      root.appendChild(kekkeiCard);
 
       // Prüfungen
       const steps = el("div", "steps");
@@ -1128,6 +1309,13 @@
         detailEl.style.setProperty("--el", nature.color);
       } else {
         detailEl.style.removeProperty("--el");
+      }
+
+      detailEl.classList.remove("fx-nebel", "fx-schlamm");
+      const stil = character.bogen && character.bogen.kekkeiGenkai
+        && character.bogen.kekkeiGenkai.stil;
+      if (stil) {
+        detailEl.classList.add("fx-" + stil);
       }
 
       const backButton = document.createElement("button");
