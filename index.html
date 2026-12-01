@@ -885,9 +885,30 @@
       z-index: 1;
     }
 
-    .detail > h2,
-    .detail > p {
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    /* Kopfbereich: Platz, damit die Figur ganz zu sehen ist */
+    .detail-top {
+      min-height: 280px;
+    }
+
+    .detail-top > h2,
+    .detail-top > p {
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 14px rgba(0, 0, 0, 0.6);
+    }
+
+    .detail-top > p {
+      font-weight: 600;
+    }
+
+    @media (min-width: 700px) {
+      .detail-top {
+        min-height: 390px;
+      }
+
+      .detail-top > h2,
+      .detail-top > .player-line,
+      .detail-top > p {
+        max-width: 56%;
+      }
     }
 
     .detail > .detail-art {
@@ -1022,9 +1043,8 @@
         // Fehlt es oder lädt nicht, wird "image" als normales Bild gezeigt.
         detailImage: "images/shishiro-aktion.webp",
         story: [
-          "Shishiro Norimatsu ist der ältere Sohn der Familie Norimatsu. Sein Vater, ein bodenständiger Handwerker, erzog ihn früh zu Disziplin, Höflichkeit und Verantwortungsbewusstsein. Während sein Bruder über die Dächer zog, saß Shishiro über seinen Büchern und lernte, die eigenen Wünsche zurückzustellen und den Erwartungen seiner Familie gerecht zu werden.",
-          "Der Krieg nahm ihm seine Eltern: Seine Mutter, Köchin im Lazarett, fiel bei einem Angriff auf das Zeltlager, sein Vater an einer anderen Front. Seitdem trägt Shishiro die Verantwortung für seinen jüngeren Bruder Sora und versucht, ihm Bruder und Vater zugleich zu sein. Hinter seiner zurückhaltenden, höflichen Art steckt jemand mit einem ausgeprägten Gerechtigkeitssinn, der lernen muss, nicht jede Last allein tragen zu wollen.",
-          "An der Akademie ist er inzwischen bestätigter Genin. Als Heiler will er dafür sorgen, dass seine Freunde im Ernstfall nicht allein dastehen, und eines Tages möchte er selbst Sensei werden. Schon jetzt gibt er sein Wissen an jüngere Schüler weiter und zeigt ihnen, wie sie ihre Techniken richtig einsetzen."
+          "Shishiro Norimatsu ist der ältere Sohn des Handwerkers Sota und der Lazarett-Köchin Yuna. Sein Vater erzog ihn früh zu Disziplin, Höflichkeit und Verantwortungsbewusstsein: Während sein Bruder über die Dächer zog, saß Shishiro über seinen Büchern und lernte, die eigenen Wünsche zurückzustellen.",
+          "Dann nahm der Krieg ihm seine Eltern. Seitdem trägt er die Verantwortung für seinen jüngeren Bruder Sora und versucht, ihm Bruder und Vater zugleich zu sein. Hinter seiner zurückhaltenden Art steckt jemand mit einem ausgeprägten Gerechtigkeitssinn, der erst lernen muss, nicht jede Last allein tragen zu wollen."
         ],
         // Charakterbogen: hier pflegst du die Daten.
         // chakra: null = noch offen, sonst "katon", "suiton", "futon", "raiton" oder "doton"
@@ -1074,9 +1094,8 @@
         image: "images/sora.png",
         detailImage: "images/sora-aktion.webp",
         story: [
-          "Sora Norimatsu ist der jüngste Sohn der Familie Norimatsu und das genaue Gegenteil seines älteren Bruders. Schon als Kind zog es ihn lieber nach draußen, statt sich an feste Regeln und strenge Tagesabläufe zu halten. Während sein Vater auf Disziplin und den Respekt vor Älteren pochte, fragte Sora lieber, warum jemand recht haben sollte, nur weil er älter ist oder einen höheren Rang trägt.",
-          "Der Krieg nahm auch ihm die Eltern. Seitdem versucht sein Bruder Shishiro, die Verantwortung für die Familie zu übernehmen, doch Sora möchte seinen eigenen Weg gehen. Für ihn entsteht echter Respekt nicht durch blinden Gehorsam, sondern durch gegenseitiges Vertrauen und die eigenen Taten. Er will beweisen, dass man Traditionen achten kann, ohne sich ihnen bedingungslos zu unterwerfen.",
-          "An der Akademie ist er inzwischen bestätigter Genin und hat sich auf die Jagd spezialisiert. Mit Kenjutsu und seinem Kekkei Genkai Deiton kämpft er auf seine ganz eigene Art. Eines Tages möchte er selbst Verantwortung übernehmen, ohne von anderen blinden Gehorsam zu verlangen."
+          "Sora Norimatsu ist der jüngste Sohn der Familie Norimatsu und das genaue Gegenteil seines älteren Bruders. Statt sich an feste Regeln und strenge Tagesabläufe zu halten, zog es ihn schon als Kind nach draußen, am liebsten auf die Dächer des Dorfes. Autorität allein durch Alter oder Rang zu akzeptieren, kam für ihn nie infrage.",
+          "Als der Krieg ihm die Eltern nahm, versuchte sein Bruder Shishiro, die Verantwortung für die Familie zu übernehmen. Doch Sora will seinen eigenen Weg gehen: Für ihn entsteht echter Respekt nicht durch blinden Gehorsam, sondern durch gegenseitiges Vertrauen und die eigenen Taten."
         ],
         bogen: {
           alter: 9,
@@ -1452,11 +1471,11 @@
       heading.style.marginTop = "0";
       heading.textContent = character.name;
 
-      detailEl.append(
-        backButton,
-        heading,
-        createPlayerLine(character)
-      );
+      const top = document.createElement("div");
+      top.className = "detail-top";
+      top.append(heading, createPlayerLine(character));
+
+      detailEl.append(backButton, top);
 
       // Aktionsbild hinter dem Text; lädt es nicht, gibt es das normale Bild
       if (character.detailImage) {
@@ -1480,7 +1499,7 @@
       character.story.forEach((text) => {
         const paragraph = document.createElement("p");
         paragraph.textContent = text;
-        detailEl.appendChild(paragraph);
+        top.appendChild(paragraph);
       });
 
       if (character.bogen) {
