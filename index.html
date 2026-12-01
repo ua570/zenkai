@@ -695,12 +695,6 @@
       overflow: hidden;
     }
 
-    .detail.fx-nebel > *,
-    .detail.fx-schlamm > * {
-      position: relative;
-      z-index: 1;
-    }
-
     .detail.fx-nebel::before,
     .detail.fx-schlamm::before {
       content: "";
@@ -867,6 +861,51 @@
       margin: 0;
       padding-left: 18px;
     }
+
+    /* ===== AKTIONSBILD HINTER DEM TEXT ===== */
+
+    .detail {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .detail > :not(.detail-art) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .detail > h2,
+    .detail > p {
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .detail > .detail-art {
+      position: absolute;
+      top: 56px;
+      right: -4%;
+      z-index: 0;
+      width: 76%;
+      max-width: 640px;
+      opacity: 0.4;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 72% 80% at 60% 45%, #000 38%, transparent 100%);
+      mask-image: radial-gradient(ellipse 72% 80% at 60% 45%, #000 38%, transparent 100%);
+    }
+
+    .detail-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 480px) {
+      .detail > .detail-art {
+        top: 70px;
+        right: -14%;
+        width: 120%;
+        opacity: 0.26;
+      }
+    }
   </style>
 </head>
 
@@ -950,8 +989,9 @@
         player: "gespielt von AliGelbRot",
         twitch: "https://www.twitch.tv/aligelbrot",
         image: "images/shishiro.png",
-        // detailImage: Bild in der aufgeklappten Ansicht. Fehlt es, wird "image" genommen.
-        detailImage: "images/shishiro-detail.png",
+        // detailImage: Aktionsbild (transparent) hinter dem Text der aufgeklappten Ansicht.
+        // Fehlt es oder lädt nicht, wird "image" als normales Bild gezeigt.
+        detailImage: "images/shishiro-aktion.webp",
         story: [
           "Shishiro Norimatsu ist der ältere Sohn der Familie Norimatsu. Sein Vater, ein bodenständiger Handwerker, erzog ihn früh zu Disziplin, Höflichkeit und Verantwortungsbewusstsein. Während sein Bruder über die Dächer zog, saß Shishiro über seinen Büchern und lernte, die eigenen Wünsche zurückzustellen und den Erwartungen seiner Familie gerecht zu werden.",
           "Der Krieg nahm ihm seine Eltern: Seine Mutter, Köchin im Lazarett, fiel bei einem Angriff auf das Zeltlager, sein Vater an einer anderen Front. Seitdem trägt Shishiro die Verantwortung für seinen jüngeren Bruder Sora und versucht, ihm Bruder und Vater zugleich zu sein. Hinter seiner zurückhaltenden, höflichen Art steckt jemand mit einem ausgeprägten Gerechtigkeitssinn, der lernen muss, nicht jede Last allein tragen zu wollen.",
@@ -1003,7 +1043,7 @@
         player: "gespielt von VaultHunter97",
         twitch: "https://www.twitch.tv/vaulthunter97",
         image: "images/sora.png",
-        detailImage: "images/sora-detail.png",
+        detailImage: "images/sora-aktion.webp",
         story: [
           "Sora Norimatsu ist der jüngste Sohn der Familie Norimatsu und das genaue Gegenteil seines älteren Bruders. Schon als Kind zog es ihn lieber nach draußen, statt sich an feste Regeln und strenge Tagesabläufe zu halten. Autorität allein durch Alter oder Rang zu akzeptieren, kam für ihn nie infrage.",
           "Nach dem Verlust seiner Eltern versucht sein Bruder Shishiro, die Verantwortung für die Familie zu übernehmen. Doch Sora möchte seinen eigenen Weg gehen. Für ihn entsteht echter Respekt nicht durch blinden Gehorsam, sondern durch gegenseitiges Vertrauen und die eigenen Taten. Er möchte beweisen, dass man Traditionen achten kann, ohne sich ihnen bedingungslos unterwerfen zu müssen."
@@ -1378,24 +1418,34 @@
       backButton.textContent = "← Zurück";
       backButton.addEventListener("click", hide);
 
-      const portrait = createImage(
-        character,
-        "portrait",
-        "placeholder",
-        character.detailImage,
-        character.image
-      );
-
       const heading = document.createElement("h2");
       heading.style.marginTop = "0";
       heading.textContent = character.name;
 
       detailEl.append(
         backButton,
-        portrait,
         heading,
         createPlayerLine(character)
       );
+
+      // Aktionsbild hinter dem Text; lädt es nicht, gibt es das normale Bild
+      if (character.detailImage) {
+        const art = document.createElement("div");
+        art.className = "detail-art";
+        art.setAttribute("aria-hidden", "true");
+
+        const artImg = document.createElement("img");
+        artImg.alt = "";
+        artImg.src = character.detailImage;
+        artImg.addEventListener("error", () => {
+          art.replaceWith(createImage(character, "portrait", "placeholder"));
+        }, { once: true });
+
+        art.appendChild(artImg);
+        backButton.after(art);
+      } else {
+        backButton.after(createImage(character, "portrait", "placeholder"));
+      }
 
       character.story.forEach((text) => {
         const paragraph = document.createElement("p");
