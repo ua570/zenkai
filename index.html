@@ -956,6 +956,116 @@
     h2 {
       line-height: 1.25;
     }
+
+    /* ===== CHAKRA-NATUR: RAITON (BLITZ) UND FUTON (WIND) ===== */
+
+    .bogen .bogen-card.fx-raiton,
+    .bogen .bogen-card.fx-futon {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bogen .bogen-card.fx-raiton > *,
+    .bogen .bogen-card.fx-futon > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bogen .bogen-card.fx-raiton::before,
+    .bogen .bogen-card.fx-raiton::after,
+    .bogen .bogen-card.fx-futon::before,
+    .bogen .bogen-card.fx-futon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Raiton: Blitze, die kurz aufleuchten */
+    .bogen .bogen-card.fx-raiton {
+      border-color: rgba(253, 224, 71, 0.5);
+      background:
+        radial-gradient(60% 90% at 85% 50%, rgba(253, 224, 71, 0.10), transparent 70%),
+        linear-gradient(135deg, #1c1a2e, #121120);
+    }
+
+    .bogen .bogen-card.fx-raiton h3 {
+      color: #f3e28a;
+    }
+
+    .bogen .bogen-card.fx-raiton::before {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpolyline points='120,0 100,35 118,38 92,70 108,73 80,100' stroke='%23fde047' stroke-width='3.5'/%3E%3Cpolyline points='120,0 100,35 118,38 92,70 108,73 80,100' stroke='white' stroke-width='1.2'/%3E%3Cpolyline points='100,35 76,52 88,55 70,78' stroke='%23fde047' stroke-width='2'/%3E%3C/svg%3E") no-repeat 86% 50% / auto 150%;
+      filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.9));
+      opacity: 0;
+      animation: blitz-a 5.5s linear infinite;
+    }
+
+    .bogen .bogen-card.fx-raiton::after {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpolyline points='70,0 88,30 72,34 94,66 80,69 106,100' stroke='%23fde047' stroke-width='3'/%3E%3Cpolyline points='70,0 88,30 72,34 94,66 80,69 106,100' stroke='white' stroke-width='1'/%3E%3C/svg%3E") no-repeat 60% 50% / auto 130%;
+      filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.9));
+      opacity: 0;
+      animation: blitz-b 7.3s linear infinite;
+    }
+
+    @keyframes blitz-a {
+      0%, 84%, 100% { opacity: 0; }
+      85% { opacity: 0.95; }
+      86% { opacity: 0.15; }
+      88% { opacity: 1; }
+      91% { opacity: 0; }
+    }
+
+    @keyframes blitz-b {
+      0%, 40%, 100% { opacity: 0; }
+      41% { opacity: 0.9; }
+      42.5% { opacity: 0.1; }
+      44% { opacity: 0.95; }
+      47% { opacity: 0; }
+    }
+
+    /* Futon: Windböen, die durch die Karte ziehen */
+    .bogen .bogen-card.fx-futon {
+      border-color: rgba(110, 231, 183, 0.5);
+      background: linear-gradient(135deg, #15241f, #0e1815);
+    }
+
+    .bogen .bogen-card.fx-futon h3 {
+      color: #a7ecd0;
+    }
+
+    .bogen .bogen-card.fx-futon::before {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' fill='none' stroke='%236ee7b7' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0 28 C50 14 90 44 150 28 S250 42 300 28'/%3E%3Cpath d='M30 62 C80 52 120 74 180 62'/%3E%3Cpath d='M0 96 C50 82 100 108 160 96 S250 110 300 96'/%3E%3Cpath d='M214 62 C240 56 262 66 286 58'/%3E%3C/svg%3E") repeat-x 0 0 / 300px 120px;
+      opacity: 0.55;
+      animation: wind-a 7s linear infinite;
+    }
+
+    .bogen .bogen-card.fx-futon::after {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' fill='none' stroke='%236ee7b7' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0 28 C50 14 90 44 150 28 S250 42 300 28'/%3E%3Cpath d='M30 62 C80 52 120 74 180 62'/%3E%3Cpath d='M0 96 C50 82 100 108 160 96 S250 110 300 96'/%3E%3Cpath d='M214 62 C240 56 262 66 286 58'/%3E%3C/svg%3E") repeat-x 0 30px / 220px 88px;
+      opacity: 0.32;
+      animation: wind-b 11s linear infinite;
+    }
+
+    @keyframes wind-a {
+      to { background-position: 300px 0; }
+    }
+
+    @keyframes wind-b {
+      to { background-position: 220px 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bogen .bogen-card.fx-raiton::before,
+      .bogen .bogen-card.fx-raiton::after,
+      .bogen .bogen-card.fx-futon::before,
+      .bogen .bogen-card.fx-futon::after {
+        animation: none;
+      }
+
+      .bogen .bogen-card.fx-raiton::before {
+        opacity: 0.3;
+      }
+    }
   </style>
 </head>
 
@@ -1357,7 +1467,11 @@
       root.appendChild(badges);
 
       // Chakra-Natur
-      root.appendChild(bogenCard("Chakra-Natur", chakraBlock(data.chakra)));
+      const chakraCard = bogenCard("Chakra-Natur", chakraBlock(data.chakra));
+      if (data.chakra === "raiton" || data.chakra === "futon") {
+        chakraCard.classList.add("fx-" + data.chakra);
+      }
+      root.appendChild(chakraCard);
 
       // Kekkei Genkai (mit Nebel- oder Schlamm-Effekt)
       const kg = data.kekkeiGenkai;
