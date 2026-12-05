@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zenkai – Naruto RP</title>
-  <meta name="description" content="Shishiro und Sora Norimatsu im Naruto-RP „Zenkai“: Charakterbogen, Geschichte und Bewerbung für Sunagakure.">
+  <meta name="description" content="Zwei Brüder, ein Dorf: Charakterbogen &amp; Hintergrundgeschichte">
   <meta name="theme-color" content="#16110c">
 
   <!-- Vorschau, wenn die Seite in Discord, Twitch usw. geteilt wird -->
@@ -687,7 +687,8 @@
 
     /* ===== KEKKEI GENKAI: NEBEL UND SCHLAMM ===== */
 
-    .bogen .kg-dorf {
+    .bogen .kg-dorf,
+    .bogen .tag {
       display: inline-block;
       margin-top: 10px;
       padding: 3px 10px;
@@ -1085,7 +1086,7 @@
 
       <p>
         Hier schreiben wir unsere Geschichte im Naruto-RP „Zenkai“, mitten
-        im Dorf des Sandes. Niemand weiß, wohin der Wüstenwind uns als
+        im Dorf des Sandes. Niemand weiß, wohin der Wüstenwind sie als
         Nächstes weht.
       </p>
 
@@ -1162,10 +1163,11 @@
         // training: rang "D", "C" ... oder null = noch kein Training
         // kekkeiGenkai: null = keines, sonst { name, rang, dorf, stil }
         // stil: "nebel" oder "schlamm" (Effekt auf Karte und Panel), weglassen = kein Effekt
+        // division: null = keine, sonst { name: "Militär", trupp: "Zeno" } (trupp ist optional)
         // missionen: nach Rang gruppiert, mit D, C, B, A oder S (leere Ränge einfach weglassen)
         // Einzelne Jutsu stehen bewusst nicht drin, nur Natur und Rang.
         bogen: {
-          alter: 11,
+          alter: 10,
           rang: "Bestätigter Genin",
           kampfkunst: "Taijutsu",
           chakra: "futon",
@@ -1190,9 +1192,10 @@
             { name: "Taijutsu", rang: "C" }
           ],
           spezialisierung: "Heiler",
+          division: { name: "Militär", trupp: "Zeno" },
           missionen: {
             D: ["Affenjagd", "2x Aufräumen der Stadt", "Kartierung Sunas"],
-            C: ["Materialsuche im Windreich"]
+            C: ["Materialsuche im Windreich", "Ortung im Windreich"]
           }
         }
       },
@@ -1208,7 +1211,7 @@
           "Als der Krieg ihm die Eltern nahm, versuchte sein Bruder Shishiro, die Verantwortung für die Familie zu übernehmen. Doch Sora will seinen eigenen Weg gehen: Für ihn entsteht echter Respekt nicht durch blinden Gehorsam, sondern durch gegenseitiges Vertrauen und die eigenen Taten."
         ],
         bogen: {
-          alter: 10,
+          alter: 9,
           rang: "Bestätigter Genin",
           kampfkunst: "Kenjutsu",
           chakra: "raiton",
@@ -1235,9 +1238,10 @@
             { name: "Kenjutsu", rang: "C" }
           ],
           spezialisierung: "Jäger",
+          division: null,
           missionen: {
             D: ["Affenjagd", "2x Aufräumen der Stadt", "Kartierung Sunas"],
-            C: ["Materialsuche im Windreich"]
+            C: ["2x Materialsuche im Windreich"]
           }
         }
       }
@@ -1525,6 +1529,19 @@
         ? el("div", "big", data.spezialisierung)
         : el("span", "muted", "Noch offen");
       root.appendChild(bogenCard("Spezialisierung", special));
+
+      // Division und Trupp
+      let division;
+      if (data.division) {
+        division = el("div");
+        division.appendChild(el("div", "big", data.division.name));
+        if (data.division.trupp) {
+          division.appendChild(el("span", "tag", "Trupp " + data.division.trupp));
+        }
+      } else {
+        division = el("span", "muted", "Keine Division");
+      }
+      root.appendChild(bogenCard("Division", division));
 
       // Missionen, nach Rang gruppiert (höchster Rang zuerst)
       const missions = el("div", "missions");
