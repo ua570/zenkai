@@ -1104,6 +1104,188 @@
         clear: both;
       }
     }
+
+    /* ===== RANG UND KAMPFKUNST ===== */
+    .bogen .ring span.two {
+      font-size: 30px;
+      letter-spacing: -0.05em;
+    }
+
+    .bogen .bogen-card.fx-bgenin,
+    .bogen .bogen-card.fx-konin,
+    .bogen .bogen-card.fx-taijutsu,
+    .bogen .bogen-card.fx-kenjutsu {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bogen .bogen-card.fx-bgenin > *,
+    .bogen .bogen-card.fx-konin > *,
+    .bogen .bogen-card.fx-taijutsu > *,
+    .bogen .bogen-card.fx-kenjutsu > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Bestätigter Genin: Silberglanz, der gelegentlich über die Karte streicht */
+    .bogen .bogen-card.fx-bgenin {
+      border-color: rgba(207, 214, 230, 0.45);
+      background: linear-gradient(135deg, #20252c, #14171c);
+    }
+
+    .bogen .bogen-card.fx-bgenin h3 {
+      color: #cfd6e6;
+    }
+
+    .bogen .bogen-card.fx-bgenin::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 0, rgba(255, 255, 255, 0.22) 50%, transparent 100%) no-repeat;
+      background-size: 40% 100%;
+      background-position: -80% 0;
+      animation: glanz 4.5s ease-in-out infinite;
+    }
+
+    @keyframes glanz {
+      0%, 20% { background-position: -80% 0; }
+      70%, 100% { background-position: 180% 0; }
+    }
+
+    /* Konin: goldene Glut, die aufsteigt */
+    .bogen .bogen-card.fx-konin {
+      border-color: rgba(242, 193, 78, 0.55);
+      background:
+        radial-gradient(70% 90% at 12% 55%, rgba(242, 193, 78, 0.16), transparent 70%),
+        linear-gradient(135deg, #2a1a12, #170e0a);
+    }
+
+    .bogen .bogen-card.fx-konin h3 {
+      color: #f2d78f;
+    }
+
+    .bogen .bogen-card.fx-konin::before,
+    .bogen .bogen-card.fx-konin::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bogen .bogen-card.fx-konin::before {
+      opacity: 0.65;
+      background-image:
+        radial-gradient(circle, rgba(255, 214, 120, 0.95) 0 2px, transparent 3px),
+        radial-gradient(circle, rgba(255, 160, 70, 0.85) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle, rgba(255, 214, 120, 0.75) 0 2.5px, transparent 3.5px);
+      background-size: 70px 110px, 110px 150px, 160px 130px;
+      background-position: 0 0, 30px 40px, 70px 10px;
+      animation: glut 7s linear infinite;
+    }
+
+    .bogen .bogen-card.fx-konin::after {
+      background: radial-gradient(circle at 70px 103px, rgba(242, 193, 78, 0.28), transparent 45%);
+      animation: glutpuls 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glut {
+      to { background-position: 0 -110px, 30px -110px, 70px -120px; }
+    }
+
+    @keyframes glutpuls {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    /* Taijutsu: Druckwellen, die vom Ring ausgehen */
+    .bogen .bogen-card.fx-taijutsu {
+      border-color: rgba(255, 138, 92, 0.5);
+      background: linear-gradient(135deg, #2b1712, #170d0a);
+    }
+
+    .bogen .bogen-card.fx-taijutsu h3 {
+      color: #ffb08f;
+    }
+
+    .bogen .bogen-card.fx-taijutsu::before,
+    .bogen .bogen-card.fx-taijutsu::after {
+      content: "";
+      position: absolute;
+      left: 70px;
+      top: 103px;
+      z-index: 0;
+      width: 96px;
+      height: 96px;
+      margin: -48px 0 0 -48px;
+      border: 2px solid rgba(255, 138, 92, 0.75);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      animation: stoss 2.6s ease-out infinite;
+    }
+
+    .bogen .bogen-card.fx-taijutsu::after {
+      animation-delay: 1.3s;
+    }
+
+    @keyframes stoss {
+      0% { opacity: 0.9; transform: scale(0.7); }
+      100% { opacity: 0; transform: scale(2.8); }
+    }
+
+    /* Kenjutsu: zwei Schwerthiebe, die quer über die Karte schneiden */
+    .bogen .bogen-card.fx-kenjutsu {
+      border-color: rgba(201, 214, 232, 0.5);
+      background: linear-gradient(135deg, #1a222c, #10151c);
+    }
+
+    .bogen .bogen-card.fx-kenjutsu h3 {
+      color: #c9d6e8;
+    }
+
+    .bogen .bogen-card.fx-kenjutsu::before,
+    .bogen .bogen-card.fx-kenjutsu::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -5%;
+      z-index: 0;
+      width: 3px;
+      height: 180%;
+      background: linear-gradient(180deg, transparent, #fff 30%, #fff 70%, transparent);
+      box-shadow: 0 0 10px 2px rgba(201, 214, 232, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      transform: rotate(28deg);
+      animation: hieb 3.2s linear infinite;
+    }
+
+    .bogen .bogen-card.fx-kenjutsu::after {
+      transform: rotate(-28deg);
+      animation-delay: 0.3s;
+    }
+
+    @keyframes hieb {
+      0%, 70% { left: -5%; opacity: 0; }
+      71% { left: -5%; opacity: 1; }
+      80% { left: 105%; opacity: 1; }
+      81%, 100% { left: 105%; opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bogen .bogen-card.fx-bgenin::before,
+      .bogen .bogen-card.fx-konin::before,
+      .bogen .bogen-card.fx-konin::after,
+      .bogen .bogen-card.fx-taijutsu::before,
+      .bogen .bogen-card.fx-taijutsu::after,
+      .bogen .bogen-card.fx-kenjutsu::before,
+      .bogen .bogen-card.fx-kenjutsu::after {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
@@ -1198,45 +1380,18 @@
         ],
         // Charakterbogen: hier pflegst du die Daten.
         // chakra: null = noch offen, sonst "katon", "suiton", "futon", "raiton" oder "doton"
-        // status bei Prüfungen: "done" oder "pending"
-        // training: rang "D", "C" ... oder null = noch kein Training
-        // kekkeiGenkai: null = keines, sonst { name, rang, dorf, stil }
+        // kekkeiGenkai: null = keines, sonst { name, dorf, symbol, stil } (symbol: ein Kanji im Ring)
         // stil: "nebel" oder "schlamm" (Effekt auf Karte und Panel), weglassen = kein Effekt
         // division: null = keine, sonst { name: "Militär", trupp: "Zeno" } (trupp ist optional)
-        // missionen: nach Rang gruppiert, mit D, C, B, A oder S (leere Ränge einfach weglassen)
         // Einzelne Jutsu stehen bewusst nicht drin, nur Natur und Rang.
         bogen: {
-          alter: 12,
-          rang: "Chunin",
+          alter: 13,
+          rang: "Konin",
           kampfkunst: "Taijutsu",
           chakra: "futon",
-          kekkeiGenkai: { name: "Futton", rang: "B", dorf: "Nebelversteck", stil: "nebel" },
-          pruefungen: [
-            { name: "Genin-Prüfung", status: "done" },
-            { name: "Bestätigter Genin", status: "done" },
-            { name: "Chunin-Prüfung", status: "done" }
-          ],
-          faecher: [
-            "Mudras",
-            "Chakrasprung",
-            "Die goldenen Regeln des Ninja",
-            "Hausregeln",
-            "Jutsu des Tauschens",
-            "Der Weg des Nindo",
-            "Geschichte Konohas",
-            "Das Leben",
-            "Gesetz der Wüste"
-          ],
-          training: [
-            { name: "Futon", rang: "B" },
-            { name: "Taijutsu", rang: "B" }
-          ],
+          kekkeiGenkai: { name: "Futton", dorf: "Nebelversteck", stil: "nebel", symbol: "沸" },
           spezialisierung: "Heiler",
-          division: { name: "Militär", trupp: "Zeno" },
-          missionen: {
-            D: ["Affenjagd", "2x Aufräumen der Stadt", "Kartierung Sunas"],
-            C: ["Materialsuche im Windreich", "Ortung im Windreich"]
-          }
+          division: { name: "Militär", trupp: "Zeno" }
         }
       },
       {
@@ -1251,38 +1406,13 @@
           "Als der Krieg ihm die Eltern nahm, versuchte sein Bruder Shishiro, die Verantwortung für die Familie zu übernehmen. Doch Sora will seinen eigenen Weg gehen: Für ihn entsteht echter Respekt nicht durch blinden Gehorsam, sondern durch gegenseitiges Vertrauen und die eigenen Taten."
         ],
         bogen: {
-          alter: 11,
+          alter: 12,
           rang: "Bestätigter Genin",
           kampfkunst: "Kenjutsu",
           chakra: "raiton",
-          kekkeiGenkai: { name: "Deiton", rang: "C", dorf: "Schlammversteck", stil: "schlamm" },
-          pruefungen: [
-            { name: "Genin-Prüfung", status: "done" },
-            { name: "Bestätigter Genin", status: "done" }
-          ],
-          faecher: [
-            "Mudras",
-            "Chakrasprung",
-            "Die goldenen Regeln des Ninja",
-            "Hausregeln",
-            "Jutsu des Tauschens",
-            "Der Weg des Nindo",
-            "Geschichte Konohas",
-            "Das Leben",
-            "Gesetz der Wüste",
-            "Genjutsus verstehen",
-            "Anker"
-          ],
-          training: [
-            { name: "Raiton", rang: "C" },
-            { name: "Kenjutsu", rang: "C" }
-          ],
+          kekkeiGenkai: { name: "Deiton", dorf: "Schlammversteck", stil: "schlamm", symbol: "泥" },
           spezialisierung: "Jäger",
-          division: null,
-          missionen: {
-            D: ["Affenjagd", "2x Aufräumen der Stadt", "Kartierung Sunas"],
-            C: ["2x Materialsuche im Windreich"]
-          }
+          division: null
         }
       }
     ];
@@ -1456,46 +1586,71 @@
 
     const RANKS = ["D", "C", "B", "A", "S"];
 
-    function rankScale(rang) {
-      const scale = el("div", "scale");
-      const current = RANKS.indexOf(rang);
+    const KG_FARBEN = { nebel: "#9fd0e8", schlamm: "#d6a463" };
 
-      scale.setAttribute("role", "img");
-      scale.setAttribute("aria-label", rang + "-Rang");
+    // Kekkei Genkai im gleichen Aufbau wie die Chakra-Natur: Ring mit Symbol, Name, Dorf
+    function kekkeiBlock(kg) {
+      const wrap = el("div", "chakra");
+      const ring = el("div", "ring");
+      const color = KG_FARBEN[kg.stil] || "#e8a24f";
 
-      RANKS.forEach((letter, index) => {
-        let cls = "";
-        if (current >= 0 && index <= current) cls = "on";
-        if (index === current) cls = "on cur";
-        scale.appendChild(el("span", cls, letter));
-      });
+      wrap.style.setProperty("--el", color);
+      ring.appendChild(el("span", "", kg.symbol || "?"));
 
-      return scale;
-    }
+      const text = el("div");
+      const name = el("div", "big", kg.name);
+      name.style.color = color;
+      text.appendChild(name);
 
-    function trainingRows(list) {
-      const fragment = document.createDocumentFragment();
-
-      if (list.length === 0) {
-        fragment.appendChild(el("span", "muted", "Noch keine Einträge"));
-        return fragment;
+      if (kg.dorf) {
+        text.appendChild(el("div", "muted", kg.dorf));
       }
 
-      list.forEach((entry) => {
-        const row = el("div", "rank");
-        const chips = el("div", "chips");
+      wrap.append(ring, text);
+      return wrap;
+    }
 
-        if (entry.rang) {
-          chips.appendChild(rankScale(entry.rang));
-        } else {
-          chips.appendChild(el("span", "muted", "Noch kein Training"));
-        }
+    // Symbole und Farben für Rang und Kampfkunst. Neuen Rang? Einfach hier einen Eintrag ergänzen.
+    // fx: Name des Effekts (nebel, glanz usw. sind in der CSS definiert), weglassen = kein Effekt.
+    const RAENGE = {
+      "Genin":             { symbol: "下忍", label: "Shinobi-Rang", color: "#9bd08a" },
+      "Bestätigter Genin": { symbol: "認",   label: "Shinobi-Rang", color: "#cfd6e6", fx: "bgenin" },
+      "Chunin":            { symbol: "中忍", label: "Shinobi-Rang", color: "#6fb5ff" },
+      "Konin":             { symbol: "忍",   label: "Shinobi-Rang", color: "#f2c14e", fx: "konin" },
+      "Jonin":             { symbol: "上忍", label: "Shinobi-Rang", color: "#e0525c" }
+    };
 
-        row.append(el("b", "", entry.name), chips);
-        fragment.appendChild(row);
-      });
+    const KAMPFKUENSTE = {
+      "Taijutsu": { symbol: "拳", label: "Faustkampf",   color: "#ff8a5c", fx: "taijutsu" },
+      "Kenjutsu": { symbol: "剣", label: "Schwertkunst", color: "#c9d6e8", fx: "kenjutsu" }
+    };
 
-      return fragment;
+    // Ring mit Symbol, Name und Beschriftung, im gleichen Aufbau wie die Chakra-Natur
+    function symbolBlock(symbol, nameText, label, color) {
+      const wrap = el("div", "chakra");
+      const ring = el("div", "ring");
+      const sym = el("span", "", symbol);
+      if ([...symbol].length > 1) {
+        sym.classList.add("two");
+      }
+      ring.appendChild(sym);
+      wrap.style.setProperty("--el", color);
+
+      const text = el("div");
+      const name = el("div", "big", nameText);
+      name.style.color = color;
+      text.append(name, el("div", "muted", label));
+
+      wrap.append(ring, text);
+      return wrap;
+    }
+
+    function panelCard(title, info, nameText) {
+      const card = bogenCard(title, symbolBlock(info.symbol, nameText, info.label, info.color));
+      if (info.fx) {
+        card.classList.add("fx-" + info.fx);
+      }
+      return card;
     }
 
     function createBogen(data) {
@@ -1503,12 +1658,15 @@
       root.appendChild(el("h2", "bogen-title", "Charakterbogen"));
 
       const badges = el("div", "badges");
-      badges.append(
-        el("span", "badge", data.alter + " Jahre"),
-        el("span", "badge", data.rang),
-        el("span", "badge", data.kampfkunst)
-      );
+      badges.append(el("span", "badge", data.alter + " Jahre"));
       root.appendChild(badges);
+
+      // Rang und Kampfkunst als Panels mit Effekt
+      const rangInfo = RAENGE[data.rang] || { symbol: "忍", label: "Shinobi-Rang", color: "#e8a24f" };
+      root.appendChild(panelCard("Rang", rangInfo, data.rang));
+
+      const kampfInfo = KAMPFKUENSTE[data.kampfkunst] || { symbol: "忍", label: "Kampfkunst", color: "#e8a24f" };
+      root.appendChild(panelCard("Kampfkunst", kampfInfo, data.kampfkunst));
 
       // Chakra-Natur
       const chakraCard = bogenCard("Chakra-Natur", chakraBlock(data.chakra));
@@ -1521,12 +1679,7 @@
       const kg = data.kekkeiGenkai;
       let kekkeiCard;
       if (kg) {
-        const body = el("div", "kg-body");
-        body.appendChild(trainingRows([kg]));
-        if (kg.dorf) {
-          body.appendChild(el("span", "kg-dorf", kg.dorf));
-        }
-        kekkeiCard = bogenCard("Kekkei Genkai", body);
+        kekkeiCard = bogenCard("Kekkei Genkai", kekkeiBlock(kg));
         if (kg.stil) {
           kekkeiCard.classList.add("fx-" + kg.stil);
         }
@@ -1535,34 +1688,6 @@
       }
       root.appendChild(kekkeiCard);
 
-      // Prüfungen
-      const steps = el("div", "steps");
-      data.pruefungen.forEach((exam) => {
-        const done = exam.status === "done";
-        const step = el("div", done ? "step done" : "step");
-        const info = el("div");
-        info.append(
-          el("div", "slabel", exam.name),
-          el("div", "sstat", done ? "Bestanden" : "Steht aus")
-        );
-        step.append(el("div", "dot", done ? "✓" : "…"), info);
-        steps.appendChild(step);
-      });
-      root.appendChild(bogenCard("Prüfungen", steps));
-
-      // Unterrichtsfächer
-      const subjects = el("div", "chips");
-      if (data.faecher.length === 0) {
-        subjects.appendChild(el("span", "muted", "Noch keine Einträge"));
-      } else {
-        data.faecher.forEach((subject) => {
-          subjects.appendChild(el("span", "chip done", subject));
-        });
-      }
-      root.appendChild(bogenCard("Besuchte Unterrichtsfächer", subjects));
-
-      // Training (nur Natur und Rang, keine einzelnen Jutsu)
-      root.appendChild(bogenCard("Training", trainingRows(data.training)));
 
       // Spezialisierung
       const special = data.spezialisierung
@@ -1583,27 +1708,6 @@
       }
       root.appendChild(bogenCard("Division", division));
 
-      // Missionen, nach Rang gruppiert (höchster Rang zuerst)
-      const missions = el("div", "missions");
-      let hasMissions = false;
-      [...RANKS].reverse().forEach((rank) => {
-        const list = (data.missionen && data.missionen[rank]) || [];
-        if (list.length === 0) {
-          return;
-        }
-        hasMissions = true;
-        const group = el("div", "mission-group");
-        const ul = el("ul", "list");
-        list.forEach((mission) => {
-          ul.appendChild(el("li", "", mission));
-        });
-        group.append(el("span", "chip rang", rank + "-Rang"), ul);
-        missions.appendChild(group);
-      });
-      if (!hasMissions) {
-        missions.appendChild(el("span", "muted", "Noch keine Einträge"));
-      }
-      root.appendChild(bogenCard("Missionen", missions));
 
       return root;
     }
