@@ -1286,6 +1286,185 @@
         animation: none;
       }
     }
+
+    /* ===== SPEZIALISIERUNG UND DIVISION ===== */
+
+    .bogen .bogen-card.fx-heiler,
+    .bogen .bogen-card.fx-jaeger,
+    .bogen .bogen-card.fx-militaer,
+    .bogen .bogen-card.fx-diplomatie {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bogen .bogen-card.fx-heiler > *,
+    .bogen .bogen-card.fx-jaeger > *,
+    .bogen .bogen-card.fx-militaer > *,
+    .bogen .bogen-card.fx-diplomatie > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bogen .bogen-card.fx-heiler::before,
+    .bogen .bogen-card.fx-heiler::after,
+    .bogen .bogen-card.fx-jaeger::before,
+    .bogen .bogen-card.fx-jaeger::after,
+    .bogen .bogen-card.fx-militaer::before,
+    .bogen .bogen-card.fx-militaer::after,
+    .bogen .bogen-card.fx-diplomatie::before,
+    .bogen .bogen-card.fx-diplomatie::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Heiler: sanft pulsierendes Licht und aufsteigende Lichtpunkte */
+    .bogen .bogen-card.fx-heiler {
+      border-color: rgba(185, 242, 124, 0.45);
+      background: linear-gradient(135deg, #152016, #0e150f);
+    }
+
+    .bogen .bogen-card.fx-heiler h3 {
+      color: #cdf5a8;
+    }
+
+    .bogen .bogen-card.fx-heiler::before {
+      background: radial-gradient(45% 110% at 16% 50%, rgba(185, 242, 124, 0.30), transparent 70%);
+      animation: heil-puls 3.2s ease-in-out infinite;
+    }
+
+    .bogen .bogen-card.fx-heiler::after {
+      opacity: 0.7;
+      background-image:
+        radial-gradient(circle, rgba(205, 250, 160, 0.95) 0 2px, transparent 3px),
+        radial-gradient(circle, rgba(205, 250, 160, 0.8) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle, rgba(205, 250, 160, 0.9) 0 2.5px, transparent 3.5px);
+      background-size: 80px 110px, 130px 150px, 190px 130px;
+      background-position: 10px 0, 50px 40px, 90px 20px;
+      filter: drop-shadow(0 0 4px rgba(185, 242, 124, 0.9));
+      animation: heil-motte 8s linear infinite;
+    }
+
+    @keyframes heil-puls {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes heil-motte {
+      to { background-position: 10px -110px, 50px -110px, 90px -110px; }
+    }
+
+    /* Jäger: Fadenkreuz, das scharfstellt, und ein Suchlauf */
+    .bogen .bogen-card.fx-jaeger {
+      border-color: rgba(224, 122, 95, 0.5);
+      background: linear-gradient(135deg, #241713, #160f0c);
+    }
+
+    .bogen .bogen-card.fx-jaeger h3 {
+      color: #f0b29f;
+    }
+
+    .bogen .bogen-card.fx-jaeger::before {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23e07a5f' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='50' cy='50' r='32'/%3E%3Ccircle cx='50' cy='50' r='6'/%3E%3Cpath d='M50 4v24M50 72v24M4 50h24M72 50h24'/%3E%3C/svg%3E") no-repeat 86% 50% / auto 150%;
+      opacity: 0.4;
+      animation: ziel-puls 2.6s ease-in-out infinite alternate;
+    }
+
+    .bogen .bogen-card.fx-jaeger::after {
+      inset: 0 auto 0 0;
+      width: 34%;
+      background: linear-gradient(90deg, transparent, rgba(224, 122, 95, 0.32), transparent);
+      animation: suchlauf 4.4s ease-in-out infinite;
+    }
+
+    @keyframes ziel-puls {
+      from { opacity: 0.22; transform: scale(0.96); }
+      to { opacity: 0.6; transform: scale(1.06); }
+    }
+
+    @keyframes suchlauf {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(320%); }
+    }
+
+    /* Militär: Pfeile im Gleichschritt und roter Alarmschein */
+    .bogen .bogen-card.fx-militaer {
+      border-color: rgba(224, 96, 91, 0.5);
+      background:
+        radial-gradient(60% 120% at 14% 50%, rgba(224, 96, 91, 0.16), transparent 70%),
+        linear-gradient(135deg, #261617, #170e0f);
+    }
+
+    .bogen .bogen-card.fx-militaer h3 {
+      color: #f0a9a6;
+    }
+
+    .bogen .bogen-card.fx-militaer::before {
+      opacity: 0.32;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44' fill='none' stroke='%23e0605b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8l14 14-14 14'/%3E%3C/svg%3E") repeat 0 50% / 48px 44px;
+      animation: marsch 2.4s linear infinite;
+    }
+
+    .bogen .bogen-card.fx-militaer::after {
+      background: linear-gradient(90deg, rgba(224, 96, 91, 0.22), transparent 40%);
+      animation: alarm 2.4s ease-in-out infinite;
+    }
+
+    @keyframes marsch {
+      to { background-position: 48px 50%; }
+    }
+
+    @keyframes alarm {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    /* Diplomatie: zwei Lichter bewegen sich aufeinander zu und treffen sich */
+    .bogen .bogen-card.fx-diplomatie {
+      border-color: rgba(183, 155, 255, 0.5);
+      background: linear-gradient(135deg, #1c1830, #120f20);
+    }
+
+    .bogen .bogen-card.fx-diplomatie h3 {
+      color: #d0c3ff;
+    }
+
+    .bogen .bogen-card.fx-diplomatie::before {
+      background: radial-gradient(34% 100% at 0% 50%, rgba(183, 155, 255, 0.50), transparent 70%);
+      animation: treffen-l 5s ease-in-out infinite;
+    }
+
+    .bogen .bogen-card.fx-diplomatie::after {
+      background: radial-gradient(34% 100% at 100% 50%, rgba(255, 214, 140, 0.42), transparent 70%);
+      animation: treffen-r 5s ease-in-out infinite;
+    }
+
+    @keyframes treffen-l {
+      0% { transform: translateX(-14%); opacity: 0.25; }
+      60% { transform: translateX(36%); opacity: 1; }
+      100% { transform: translateX(46%); opacity: 0; }
+    }
+
+    @keyframes treffen-r {
+      0% { transform: translateX(14%); opacity: 0.25; }
+      60% { transform: translateX(-36%); opacity: 1; }
+      100% { transform: translateX(-46%); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bogen .bogen-card.fx-heiler::before,
+      .bogen .bogen-card.fx-heiler::after,
+      .bogen .bogen-card.fx-jaeger::before,
+      .bogen .bogen-card.fx-jaeger::after,
+      .bogen .bogen-card.fx-militaer::before,
+      .bogen .bogen-card.fx-militaer::after,
+      .bogen .bogen-card.fx-diplomatie::before,
+      .bogen .bogen-card.fx-diplomatie::after {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
@@ -1412,7 +1591,7 @@
           chakra: "raiton",
           kekkeiGenkai: { name: "Deiton", dorf: "Schlammversteck", stil: "schlamm", symbol: "泥" },
           spezialisierung: "Jäger",
-          division: null
+          division: { name: "Diplomatie" }
         }
       }
     ];
@@ -1625,6 +1804,20 @@
       "Kenjutsu": { symbol: "剣", label: "Schwertkunst", color: "#c9d6e8", fx: "kenjutsu" }
     };
 
+    const SPEZIALISIERUNGEN = {
+      "Heiler": { symbol: "癒", label: "Heilkunst",   color: "#b9f27c", fx: "heiler" },
+      "Jäger":  { symbol: "狩", label: "Spurensuche", color: "#e07a5f", fx: "jaeger" }
+    };
+
+    const DIVISIONEN = {
+      "Militär":    { symbol: "軍", label: "Division", color: "#e0605b", fx: "militaer" },
+      "Diplomatie": { symbol: "和", label: "Division", color: "#b79bff", fx: "diplomatie" },
+      "Palast":     { symbol: "宮", label: "Division", color: "#e8c15a" },
+      "Schmiede":   { symbol: "鍛", label: "Division", color: "#ff9a4a" },
+      "Medizin":    { symbol: "医", label: "Division", color: "#b9f27c" },
+      "Sensei":     { symbol: "師", label: "Division", color: "#7fb7ff" }
+    };
+
     // Ring mit Symbol, Name und Beschriftung, im gleichen Aufbau wie die Chakra-Natur
     function symbolBlock(symbol, nameText, label, color) {
       const wrap = el("div", "chakra");
@@ -1690,23 +1883,26 @@
 
 
       // Spezialisierung
-      const special = data.spezialisierung
-        ? el("div", "big", data.spezialisierung)
-        : el("span", "muted", "Noch offen");
-      root.appendChild(bogenCard("Spezialisierung", special));
+      if (data.spezialisierung) {
+        const specInfo = SPEZIALISIERUNGEN[data.spezialisierung]
+          || { symbol: "忍", label: "Spezialisierung", color: "#e8a24f" };
+        root.appendChild(panelCard("Spezialisierung", specInfo, data.spezialisierung));
+      } else {
+        root.appendChild(bogenCard("Spezialisierung", el("span", "muted", "Noch offen")));
+      }
 
       // Division und Trupp
-      let division;
       if (data.division) {
-        division = el("div");
-        division.appendChild(el("div", "big", data.division.name));
+        const base = DIVISIONEN[data.division.name]
+          || { symbol: "忍", label: "Division", color: "#e8a24f" };
+        const divInfo = Object.assign({}, base);
         if (data.division.trupp) {
-          division.appendChild(el("span", "tag", "Trupp " + data.division.trupp));
+          divInfo.label = "Trupp " + data.division.trupp;
         }
+        root.appendChild(panelCard("Division", divInfo, data.division.name));
       } else {
-        division = el("span", "muted", "Keine Division");
+        root.appendChild(bogenCard("Division", el("span", "muted", "Keine Division")));
       }
-      root.appendChild(bogenCard("Division", division));
 
 
       return root;
