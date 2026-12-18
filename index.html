@@ -1356,37 +1356,51 @@
       to { background-position: 10px -110px, 50px -110px, 90px -110px; }
     }
 
-    /* Jäger: Fadenkreuz, das scharfstellt, und ein Suchlauf */
+    /* Jäger: Schatten ziehen vorbei, dann löst er sich in Rauch auf und taucht wieder auf */
     .bogen .bogen-card.fx-jaeger {
-      border-color: rgba(224, 122, 95, 0.5);
-      background: linear-gradient(135deg, #241713, #160f0c);
+      border-color: rgba(111, 183, 168, 0.45);
+      background: linear-gradient(135deg, #0f1a1b, #0a1112);
     }
 
     .bogen .bogen-card.fx-jaeger h3 {
-      color: #f0b29f;
+      color: #a6d9cf;
     }
 
     .bogen .bogen-card.fx-jaeger::before {
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23e07a5f' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='50' cy='50' r='32'/%3E%3Ccircle cx='50' cy='50' r='6'/%3E%3Cpath d='M50 4v24M50 72v24M4 50h24M72 50h24'/%3E%3C/svg%3E") no-repeat 86% 50% / auto 150%;
-      opacity: 0.4;
-      animation: ziel-puls 2.6s ease-in-out infinite alternate;
+      inset: -10% -20%;
+      background:
+        radial-gradient(40% 70% at 30% 40%, rgba(0, 0, 0, 0.55), transparent 70%),
+        radial-gradient(35% 60% at 75% 60%, rgba(30, 70, 66, 0.55), transparent 70%);
+      animation: schatten-zug 8s ease-in-out infinite alternate;
     }
 
     .bogen .bogen-card.fx-jaeger::after {
-      inset: 0 auto 0 0;
-      width: 34%;
-      background: linear-gradient(90deg, transparent, rgba(224, 122, 95, 0.32), transparent);
-      animation: suchlauf 4.4s ease-in-out infinite;
+      background: radial-gradient(circle at 16% 50%, rgba(150, 205, 193, 0.5) 0, rgba(60, 100, 96, 0.28) 22%, transparent 46%);
+      transform-origin: 16% 50%;
+      opacity: 0;
+      animation: rauchpuff 6s ease-in-out infinite;
     }
 
-    @keyframes ziel-puls {
-      from { opacity: 0.22; transform: scale(0.96); }
-      to { opacity: 0.6; transform: scale(1.06); }
+    .bogen .bogen-card.fx-jaeger > .chakra {
+      animation: verschwinden 6s ease-in-out infinite;
     }
 
-    @keyframes suchlauf {
-      from { transform: translateX(-100%); }
-      to { transform: translateX(320%); }
+    @keyframes schatten-zug {
+      from { transform: translateX(-6%); }
+      to { transform: translateX(6%); }
+    }
+
+    @keyframes verschwinden {
+      0%, 64% { opacity: 1; filter: blur(0); }
+      70%, 80% { opacity: 0.06; filter: blur(3px); }
+      88%, 100% { opacity: 1; filter: blur(0); }
+    }
+
+    @keyframes rauchpuff {
+      0%, 62% { opacity: 0; transform: scale(0.6); }
+      68% { opacity: 1; transform: scale(1); }
+      80% { opacity: 0.5; transform: scale(1.5); }
+      90%, 100% { opacity: 0; transform: scale(2); }
     }
 
     /* Militär: Pfeile im Gleichschritt und roter Alarmschein */
@@ -1432,25 +1446,31 @@
     }
 
     .bogen .bogen-card.fx-diplomatie::before {
-      background: radial-gradient(34% 100% at 0% 50%, rgba(183, 155, 255, 0.50), transparent 70%);
+      inset: 0 auto 0 0;
+      width: 50%;
+      background: radial-gradient(closest-side at 50% 50%, rgba(183, 155, 255, 0.55), transparent);
       animation: treffen-l 5s ease-in-out infinite;
     }
 
     .bogen .bogen-card.fx-diplomatie::after {
-      background: radial-gradient(34% 100% at 100% 50%, rgba(255, 214, 140, 0.42), transparent 70%);
+      inset: 0 0 0 auto;
+      width: 50%;
+      background: radial-gradient(closest-side at 50% 50%, rgba(255, 214, 140, 0.48), transparent);
       animation: treffen-r 5s ease-in-out infinite;
     }
 
     @keyframes treffen-l {
-      0% { transform: translateX(-14%); opacity: 0.25; }
-      60% { transform: translateX(36%); opacity: 1; }
-      100% { transform: translateX(46%); opacity: 0; }
+      0% { transform: translateX(-100%); opacity: 0; }
+      15% { opacity: 0.8; }
+      60% { transform: translateX(50%); opacity: 1; }
+      100% { transform: translateX(50%); opacity: 0; }
     }
 
     @keyframes treffen-r {
-      0% { transform: translateX(14%); opacity: 0.25; }
-      60% { transform: translateX(-36%); opacity: 1; }
-      100% { transform: translateX(-46%); opacity: 0; }
+      0% { transform: translateX(100%); opacity: 0; }
+      15% { opacity: 0.8; }
+      60% { transform: translateX(-50%); opacity: 1; }
+      100% { transform: translateX(-50%); opacity: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1462,6 +1482,10 @@
       .bogen .bogen-card.fx-militaer::after,
       .bogen .bogen-card.fx-diplomatie::before,
       .bogen .bogen-card.fx-diplomatie::after {
+        animation: none;
+      }
+
+      .bogen .bogen-card.fx-jaeger > .chakra {
         animation: none;
       }
     }
@@ -1806,7 +1830,7 @@
 
     const SPEZIALISIERUNGEN = {
       "Heiler": { symbol: "癒", label: "Heilkunst",   color: "#b9f27c", fx: "heiler" },
-      "Jäger":  { symbol: "狩", label: "Spurensuche", color: "#e07a5f", fx: "jaeger" }
+      "Jäger":  { symbol: "隠", label: "Im Verborgenen", color: "#6fb7a8", fx: "jaeger" }
     };
 
     const DIVISIONEN = {
