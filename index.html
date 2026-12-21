@@ -1978,6 +1978,226 @@
       bottom: -40px;
       transform: translateY(calc(var(--p, 0) * -40px));
     }
+
+    /* ===== SKILLS & ROTATION ===== */
+    .skills { margin-top: 32px; }
+
+    .rot-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .rot-wrap .bogen-card { margin-bottom: 0; }
+
+    .rot-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0 30px;
+    }
+
+    .slot {
+      position: relative;
+      flex: 1 1 0;
+      max-width: 66px;
+      aspect-ratio: 1;
+      padding: 0;
+      border: 3px solid #2a2118;
+      border-radius: 50%;
+      background: #0d0a07;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .slot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+
+    .slot .key {
+      position: absolute;
+      top: -7px;
+      left: -6px;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1px solid #555;
+      background: #000;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .slot .cost {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 1px 9px;
+      border-radius: 999px;
+      background: #000;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .slot .cdv {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.68);
+      transform: scaleY(0);
+      transform-origin: 50% 0;
+      pointer-events: none;
+    }
+
+    .slot.swap { border-color: var(--accent); }
+    .slot.swap .cdv { animation: cd-wisch 3s linear forwards; }
+    .slot.neu { animation: slot-pop 0.45s ease; }
+
+    @keyframes cd-wisch { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+    @keyframes slot-pop {
+      0% { transform: scale(0.8); }
+      60% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .rot-info { margin: 0 0 8px; font-size: 0.9rem; color: var(--muted); }
+    .rot-info b { color: var(--accent); font-size: 1.05rem; }
+    .rot-hint { min-height: 2.8em; margin: 0 0 8px; font-weight: 600; }
+    .rot-tip { margin: 0 0 12px; font-size: 0.85rem; color: var(--muted); }
+
+    .rot-reset {
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: none;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .rot-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+    .fav-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 0;
+      border-top: 1px solid var(--line);
+    }
+    .fav-row:first-child { border-top: 0; padding-top: 0; }
+
+    .fav-key {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #555;
+      background: #000;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .fav-icons { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .fav-ico {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      background: none;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .fav-ico img { display: block; width: 100%; height: 100%; border-radius: 50%; }
+    .fav-ico:hover, .fav-ico:focus-visible { transform: scale(1.12); }
+    .fav-ico.aktiv {
+      border-color: var(--accent);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+    .fav-ico .rk {
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #000;
+      color: var(--accent);
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .sk-group { margin-top: 22px; }
+    .bogen .sk-group h3 { color: var(--g); }
+    .sk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .sk-card {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid color-mix(in srgb, var(--g) 40%, var(--line));
+      border-radius: 12px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--g) 8%, #141008), #141008);
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .sk-card:hover, .sk-card:focus-visible { border-color: var(--g); }
+
+    .sk-head { display: flex; align-items: center; gap: 10px; }
+    .sk-head img { flex: none; width: 46px; height: 46px; border-radius: 50%; }
+    .sk-name { font-weight: 700; line-height: 1.25; margin-bottom: 4px; }
+    .sk-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .sk-stat {
+      padding: 2px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 0.78rem;
+    }
+    .sk-key { border-color: var(--g); color: var(--g); }
+
+    .sk-more { display: none; margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
+    .sk-card[aria-expanded="true"] .sk-more { display: block; }
+    .sk-more p { margin: 0 0 8px; color: var(--muted); }
+    .sk-vals { display: grid; grid-template-columns: 1fr auto; gap: 3px 14px; }
+    .sk-vals b { color: var(--text); }
+
+    @media (max-width: 760px) {
+      .rot-wrap { grid-template-columns: minmax(0, 1fr); }
+      .rot-wrap .bogen-card { margin-bottom: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .slot { border-width: 2px; }
+      .slot .cost { font-size: 0.7rem; padding: 1px 6px; }
+      .rot-bar { gap: 5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slot.neu { animation: none; }
+      .slot.swap .cdv { animation-duration: 0.01s; }
+    }
   </style>
 </head>
 
@@ -2084,7 +2304,22 @@
           chakra: "futon",
           kekkeiGenkai: { name: "Futton", dorf: "Nebelversteck", stil: "nebel", symbol: "沸" },
           spezialisierung: "Heiler",
-          division: { name: "Militär", trupp: "Zeno" }
+          division: { name: "Militär", trupp: "Zeno" },
+          // skills: leiste = was gerade auf den Tasten liegt, favoriten = Skillmenü rechts, nach Tasten sortiert
+          skills: {
+            leiste: {
+              "1": "Laubschattentanz", "2": "Schneidende Bö", "3": "Peitschende Spiralen",
+              "4": "Schockwelle", "V": "Jutsu der Myriaden Handflächen", "T": "Windwand"
+            },
+            favoriten: {
+              "1": ["Laubschattentanz", "Umhüllender Dampf"],
+              "2": ["Schneidende Bö", "Schneidende Salve"],
+              "3": ["Peitschende Spiralen", "Dampfkugel"],
+              "4": ["Schockwelle", "Dampf-Angriff"],
+              "V": ["Tritt der Morgendämmerung", "Windspirale", "Jutsu der Myriaden Handflächen"],
+              "T": ["Windwand", "Glühende Böe"]
+            }
+          }
         }
       },
       {
@@ -2388,6 +2623,231 @@
       "Sensei": "Die Division der Lehrer. Sie bildet den Nachwuchs aus und gibt ihr Wissen weiter."
     };
 
+    // ===== SKILLS =====
+    // g = Gruppe (Index in SKILL_GRUPPEN), r = Rang, c = Chakra, cd = Abklingzeit in s,
+    // d = Schaden oder Heilung als [Beschriftung, Wert], w = weitere Werte, t = Beschreibung aus dem Spiel
+    const SKILL_GRUPPEN = [
+      { name: "Kekkei Genkai: Futton", farbe: "#9fd0e8" },
+      { name: "Natur: Futon", farbe: "#6ee7b7" },
+      { name: "Weg: Taijutsu", farbe: "#ff8a5c" },
+      { name: "Spezialisierung: Heiler", farbe: "#b9f27c" }
+    ];
+
+    const SKILLS = [
+      { n: "Dampfkugel", g: 0, r: "D", i: "dampfkugel", c: 80, cd: 35, d: ["Schaden", "105"],
+        w: [["AoE-Radius", "350"], ["Geschwindigkeit", "4.000"]] },
+      { n: "Dampf-Angriff", g: 0, r: "C", i: "dampf-angriff", c: 100, cd: 45, d: ["Schaden", "130"],
+        w: [["Abbruchverzögerung", "3 s"], ["Betäubung beim Aufprall", "0,4 s"], ["Rückstoßkraft", "800"], ["Vertikaler Rückstoß", "800"], ["Verstummung", "1 s"]] },
+      { n: "Umhüllender Dampf", g: 0, r: "B", i: "umhuellender-dampf", c: 175, cd: 85, d: ["Schaden", "20/Tick"],
+        w: [["Wolkenhöhe", "600"], ["Radius", "800"], ["Dauer", "4 s"], ["Intervall", "0,5 s"], ["Max. Treffer pro Ziel", "9"], ["Tempoboost", "10 %"]] },
+      { n: "Windspirale", g: 1, r: "D", i: "windspirale", c: 50, cd: 25, d: ["Schaden", "100"],
+        t: "Der Anwender konzentriert sein Chakra in seiner Lunge und stößt es als kleine Windspirale in Richtung des anvisierten Punkts aus.",
+        w: [["AoE-Radius", "200"], ["Tempobonus", "1,1"], ["Tempodauer", "2 s"], ["Geschwindigkeit", "6.000"], ["Rückstoßkraft", "400"], ["Vertikaler Rückstoß", "500"]] },
+      { n: "Windwand", g: 1, r: "D", i: "windwand", c: 65, cd: 35, d: null,
+        t: "Der Anwender erschafft mit seinem Futon eine Windwand vor sich.",
+        w: [["Wanddauer", "8 s"], ["Tempobonus", "1,1"], ["Tempodauer", "2 s"], ["Rückstoßkraft", "400"], ["Vertikaler Rückstoß", "400"]] },
+      { n: "Schockwelle", g: 1, r: "C", i: "schockwelle", c: 70, cd: 40, d: ["Schaden", "175"],
+        t: "Der Anwender schleudert eine Futon-Kugel, die beim Kontakt mit dem Opfer eine Schockwelle erzeugt.",
+        w: [["AoE-Radius", "350"], ["Tempobonus", "1,1"], ["Tempodauer", "3 s"], ["Geschwindigkeit", "5.500"], ["Rückstoßkraft", "400"], ["Vertikaler Rückstoß", "500"]] },
+      { n: "Peitschende Spiralen", g: 1, r: "C", i: "peitschende-spiralen", c: 65, cd: 40, d: ["Schaden", "100"],
+        t: "Der Anwender konzentriert sein Chakra in seiner Lunge und stößt es als drei kleine Windspiralen in Richtung des anvisierten Punkts aus.",
+        w: [["AoE-Radius", "200"], ["Tempobonus", "1,1"], ["Tempodauer", "3 s"], ["Geschwindigkeit", "6.000"], ["Rückstoßkraft", "400"], ["Vertikaler Rückstoß", "500"]] },
+      { n: "Schneidende Salve", g: 1, r: "B", i: "schneidende-salve", c: 160, cd: 60, d: ["Schaden", "20/Tick"],
+        t: "Indem er sein Chakra im Mund konzentriert, schleudert der Anwender sofort eine Salve stark komprimierter Luftgeschosse. Sie fliegen so schnell, dass sie die Luft auf ihrem Weg zerreißen.",
+        w: [["Anzahl Schnitte", "20"], ["Dauer", "1 s"], ["Tempobonus", "1,15"], ["Tempodauer", "5 s"]] },
+      { n: "Schneidende Bö", g: 1, r: "B", i: "schneidende-boe", c: 155, cd: 60, d: ["Schaden", "110"],
+        t: "Der Anwender konzentriert sein Chakra in seiner Lunge und stößt es als mehrere Windklingen aus, die er in Richtung des anvisierten Punkts schleudert.",
+        w: [["Anzahl Klingen", "3"], ["Tempobonus", "1,15"], ["Tempodauer", "5 s"], ["Geschwindigkeit", "5.000"], ["Rückstoßkraft", "500"], ["Vertikaler Rückstoß", "500"]] },
+      { n: "Glühende Böe", g: 2, r: "D", i: "gluehende-boe", c: 5, cd: 25, d: ["Schaden", "90"],
+        w: [["Ansturm-Tempo", "1.200"], ["Rückstoßtempo", "2.000"], ["Verstummungsdauer", "0,2 s"], ["Betäubungsdauer", "0,5 s"]] },
+      { n: "Tritt der Morgendämmerung", g: 2, r: "C", i: "tritt-der-morgendaemmerung", c: 5, cd: 40, d: ["Schaden", "155"],
+        w: [["Ausdauer", "10"], ["Rückstoßdauer N+X", "0,2 s"], ["Betäubungsdauer Landung", "1 s"], ["Verstummungsdauer", "0,2 s"]] },
+      { n: "Laubschattentanz", g: 2, r: "B", i: "laubschattentanz", c: 5, cd: 70, d: ["Schaden", "150"],
+        w: [["Ausdauer", "10"], ["Slam-Schaden", "75"], ["Betäubungsdauer Landung", "1 s"], ["Verstummungsdauer", "0,2 s"], ["Betäubungsdauer", "3 s"]] },
+      { n: "Jutsu der Myriaden Handflächen", g: 3, r: "B", i: "myriaden-handflaechen", c: 200, cd: 75, d: ["Heilung", "25 %"],
+        t: "Ein gezieltes Jutsu, das nur ausgelöst wird, wenn eine Person direkt unter deinem Cursor und recht nah ist. Sie wird um X % ihrer MAX. LP geheilt. Eine Person kann nur alle X Zeit eine Heilung erhalten.",
+        w: [["CD Heilung Ziel", "65 s"], ["Range", "500"]] }
+    ];
+
+    let skillKeyHandler = null;
+
+    function skillIcon(skill, className) {
+      const img = el("img", className || "");
+      img.src = "images/skills/" + skill.i + ".png";
+      img.alt = "";
+      img.width = 56;
+      img.height = 56;
+      img.decoding = "async";
+      return img;
+    }
+
+    function createSkills(cfg) {
+      const KEYS = ["1", "2", "3", "4", "V", "T"];
+      const byName = {};
+      SKILLS.forEach((sk) => { byName[sk.n] = sk; });
+      const state = Object.assign({}, cfg.leiste);
+      let hover = null;
+
+      const root = el("section", "skills");
+      root.appendChild(el("h2", "bogen-title", "Skills & Rotation"));
+
+      const hint = el("p", "rot-hint", "Fahr mit der Maus über einen Skill oder tipp ihn an.");
+      const total = el("b", "", "0");
+      const favButtons = [];
+      const slots = {};
+
+      function showInfo(sk) {
+        hint.textContent = sk.n + " · Rang " + sk.r + " · Chakra " + sk.c + " · Abklingzeit " + sk.cd + " s"
+          + (sk.d ? " · " + sk.d[0] + " " + sk.d[1] : "");
+      }
+
+      function render(animKey) {
+        let sum = 0;
+        KEYS.forEach((k) => {
+          const sk = byName[state[k]];
+          const o = slots[k];
+          sum += sk.c;
+          o.img.src = "images/skills/" + sk.i + ".png";
+          o.cost.textContent = sk.c;
+          o.btn.title = sk.n;
+          o.btn.setAttribute("aria-label", "Taste " + k + ": " + sk.n);
+        });
+        total.textContent = sum;
+        favButtons.forEach((f) => {
+          f.btn.classList.toggle("aktiv", KEYS.some((k) => state[k] === f.name));
+        });
+        if (animKey) {
+          const b = slots[animKey].btn;
+          b.classList.remove("swap", "neu");
+          void b.offsetWidth;
+          b.classList.add("swap", "neu");
+        }
+      }
+
+      function setSlot(k, name) {
+        state[k] = name;
+        render(k);
+        showInfo(byName[name]);
+      }
+
+      // ----- Leiste -----
+      const bar = el("div", "rot-bar");
+      KEYS.forEach((k) => {
+        const btn = el("button", "slot");
+        btn.type = "button";
+        const img = el("img");
+        img.alt = "";
+        const cost = el("span", "cost");
+        btn.append(img, el("span", "cdv"), el("span", "key", k), cost);
+        btn.addEventListener("click", () => showInfo(byName[state[k]]));
+        bar.appendChild(btn);
+        slots[k] = { btn, img, cost };
+      });
+
+      const info = el("p", "rot-info");
+      info.append("Chakra gesamt: ", total, " · Einzelnen Skill tauschen: 3 s · Ganze Leiste wechseln (G): 9 s");
+
+      const reset = el("button", "rot-reset", "Zurücksetzen");
+      reset.type = "button";
+      reset.addEventListener("click", () => {
+        Object.assign(state, cfg.leiste);
+        render();
+        hint.textContent = "Leiste zurückgesetzt.";
+      });
+
+      const tip = el("p", "rot-tip",
+        "So mache ich es im Spiel: Mit der Maus über das Symbol rechts fahren, die Taste drücken, und der Skill liegt in der Leiste. Probier es hier aus, am Handy tippst du das Symbol einfach an.");
+
+      const left = bogenCard("Meine Rotation", bar, info, hint, tip, reset);
+      left.classList.add("rot");
+
+      // ----- Favoriten rechts -----
+      const list = el("div", "fav-list");
+      KEYS.forEach((k) => {
+        const row = el("div", "fav-row");
+        row.appendChild(el("span", "fav-key", k));
+        const icons = el("div", "fav-icons");
+        (cfg.favoriten[k] || []).forEach((name) => {
+          const sk = byName[name];
+          const btn = el("button", "fav-ico");
+          btn.type = "button";
+          btn.title = name;
+          btn.setAttribute("aria-label", name + " in Taste " + k + " legen");
+          btn.append(skillIcon(sk), el("span", "rk", sk.r));
+          btn.addEventListener("click", () => setSlot(k, name));
+          btn.addEventListener("mouseenter", () => { hover = name; showInfo(sk); });
+          btn.addEventListener("mouseleave", () => { if (hover === name) hover = null; });
+          icons.appendChild(btn);
+          favButtons.push({ btn, name });
+        });
+        row.appendChild(icons);
+        list.appendChild(row);
+      });
+      const right = bogenCard("Favoriten", list);
+      right.classList.add("fav");
+
+      const wrap = el("div", "rot-wrap");
+      wrap.append(left, right);
+      root.appendChild(wrap);
+
+      // Taste drücken, während die Maus über einem Skill liegt
+      if (skillKeyHandler) {
+        document.removeEventListener("keydown", skillKeyHandler);
+      }
+      skillKeyHandler = (e) => {
+        if (!hover || !root.isConnected) return;
+        const k = e.key.toUpperCase();
+        if (KEYS.includes(k)) {
+          setSlot(k, hover);
+        }
+      };
+      document.addEventListener("keydown", skillKeyHandler);
+
+      // ----- Alle Skills als Karten -----
+      SKILL_GRUPPEN.forEach((grp, gi) => {
+        const box = el("div", "sk-group");
+        box.style.setProperty("--g", grp.farbe);
+        box.appendChild(el("h3", "", grp.name));
+        const grid = el("div", "sk-grid");
+        SKILLS.filter((sk) => sk.g === gi).forEach((sk) => {
+          const card = el("button", "sk-card");
+          card.type = "button";
+          card.setAttribute("aria-expanded", "false");
+
+          const names = el("div");
+          names.append(el("div", "sk-name", sk.n), el("span", "chip rang", "Rang " + sk.r));
+          const head = el("div", "sk-head");
+          head.append(skillIcon(sk), names);
+
+          const stats = el("div", "sk-stats");
+          const pills = [["Chakra", sk.c], ["Abklingzeit", sk.cd + " s"]];
+          if (sk.d) pills.push(sk.d);
+          pills.forEach((pl) => stats.appendChild(el("span", "sk-stat", pl[0] + " " + pl[1])));
+          KEYS.filter((k) => (cfg.favoriten[k] || []).includes(sk.n))
+            .forEach((k) => stats.appendChild(el("span", "sk-stat sk-key", "Taste " + k)));
+
+          const more = el("div", "sk-more");
+          if (sk.t) more.appendChild(el("p", "", sk.t));
+          const vals = el("div", "sk-vals");
+          sk.w.forEach((v) => vals.append(el("span", "", v[0]), el("b", "", v[1])));
+          more.appendChild(vals);
+
+          card.append(head, stats, more);
+          card.addEventListener("click", () => {
+            card.setAttribute("aria-expanded", String(card.getAttribute("aria-expanded") !== "true"));
+          });
+          card.addEventListener("mouseenter", () => { hover = sk.n; });
+          card.addEventListener("mouseleave", () => { if (hover === sk.n) hover = null; });
+          grid.appendChild(card);
+        });
+        box.appendChild(grid);
+        root.appendChild(box);
+      });
+
+      render();
+      return root;
+    }
+
     function createBogen(data) {
       const root = el("div", "bogen");
       const grid = el("div", "panels");
@@ -2476,6 +2936,11 @@
       }
 
       root.appendChild(grid);
+
+      if (data.skills) {
+        root.appendChild(createSkills(data.skills));
+      }
+
       return root;
     }
 
