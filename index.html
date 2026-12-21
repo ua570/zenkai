@@ -1154,6 +1154,27 @@
       70%, 100% { background-position: 180% 0; }
     }
 
+    /* Chunin: blaues Leuchten, das ruhig pulsiert */
+    .bogen .bogen-card.fx-chunin {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(111, 181, 255, 0.5);
+      background: linear-gradient(135deg, #16222f, #0e151e);
+    }
+    .bogen .bogen-card.fx-chunin > * { position: relative; z-index: 1; }
+    .bogen .bogen-card.fx-chunin h3 { color: #6fb5ff; }
+    .bogen .bogen-card.fx-chunin::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(60% 100% at 14% 50%, rgba(111, 181, 255, 0.28), transparent 70%);
+      animation: glutpuls 3s ease-in-out infinite alternate;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bogen .bogen-card.fx-chunin::before { animation: none; }
+    }
+
     /* Konin: goldene Glut, die aufsteigt */
     .bogen .bogen-card.fx-konin {
       border-color: rgba(242, 193, 78, 0.55);
@@ -2336,7 +2357,7 @@
         ],
         bogen: {
           alter: 13,
-          rang: "Bestätigter Genin",
+          rang: "Chunin",
           kampfkunst: "Kenjutsu",
           chakra: "raiton",
           kekkeiGenkai: { name: "Deiton", dorf: "Schlammversteck", stil: "schlamm", symbol: "泥" },
@@ -2544,7 +2565,7 @@
     const RAENGE = {
       "Genin":             { symbol: "下忍", label: "Shinobi-Rang", color: "#9bd08a" },
       "Bestätigter Genin": { symbol: "認",   label: "Shinobi-Rang", color: "#cfd6e6", fx: "bgenin" },
-      "Chunin":            { symbol: "中忍", label: "Shinobi-Rang", color: "#6fb5ff" },
+      "Chunin":            { symbol: "中忍", label: "Shinobi-Rang", color: "#6fb5ff", fx: "chunin" },
       "Konin":             { symbol: "忍",   label: "Shinobi-Rang", color: "#f2c14e", fx: "konin" },
       "Jonin":             { symbol: "上忍", label: "Shinobi-Rang", color: "#e0525c" }
     };
