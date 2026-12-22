@@ -2012,6 +2012,13 @@
 
     .rot-wrap .bogen-card { margin-bottom: 0; }
 
+    .kb-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; }
+    .kb-link { display: block; }
+    .kb-link img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    @media (max-width: 700px) {
+      .kb-link img { width: 760px; max-width: none; }
+    }
+
     .fav-list { display: grid; gap: 16px; }
     .fav-block + .fav-block { padding-top: 14px; border-top: 1px solid var(--line); }
     .fav-title { margin-bottom: 10px; font-weight: 700; color: var(--accent); }
@@ -2342,11 +2349,11 @@
           skills: {
             combo1: {
               "1": "Laubschattentanz", "2": "Schneidende Bö", "3": "Peitschende Spiralen",
-              "4": "Schockwelle", "V": "Tritt der Morgendämmerung", "T": "Windwand"
+              "C": "Schockwelle", "V": "Tritt der Morgendämmerung", "T": "Windwand"
             },
             combo2: {
               "1": "Umhüllender Dampf", "2": "Schneidende Salve", "3": "Dampfkugel",
-              "4": "Dampf-Angriff", "V": "Windspirale", "T": "Glühende Böe"
+              "C": "Dampf-Angriff", "V": "Windspirale", "T": "Glühende Böe"
             },
             heal: "Jutsu der Myriaden Handflächen"
           }
@@ -2712,7 +2719,7 @@
     }
 
     function createSkills(cfg) {
-      const KEYS = ["1", "2", "3", "4", "V", "T"];
+      const KEYS = ["1", "2", "3", "C", "V", "T"];
       const byName = {};
       SKILLS.forEach((sk) => { byName[sk.n] = sk; });
       const state = Object.assign({}, cfg.combo1);
@@ -2828,6 +2835,25 @@
       const wrap = el("div", "rot-wrap");
       wrap.append(left, right);
       root.appendChild(wrap);
+
+      // ----- Tastaturbelegung -----
+      const kbImg = el("img");
+      kbImg.src = "images/tastatur.webp";
+      kbImg.alt = "Zenkai Tastaturbelegung: 1, 2, 3 Skills, C, V, B Skills, R Rotation, Q Tausch, weitere Tasten für Bewegung, Kampf und Menü";
+      kbImg.loading = "lazy";
+      kbImg.decoding = "async";
+      const kbLink = el("a", "kb-link");
+      kbLink.href = "images/tastatur.webp";
+      kbLink.target = "_blank";
+      kbLink.rel = "noopener";
+      kbLink.title = "Groß öffnen";
+      kbLink.appendChild(kbImg);
+      const kbScroll = el("div", "kb-scroll");
+      kbScroll.appendChild(kbLink);
+      const kbCard = bogenCard("Tastaturbelegung", kbScroll,
+        el("p", "rot-hint", "Tipp aufs Bild, um es groß zu öffnen."));
+      kbCard.classList.add("kb");
+      wrap.appendChild(kbCard);
 
       // Taste drücken, während die Maus über einem Skill liegt
       if (skillKeyHandler) {
