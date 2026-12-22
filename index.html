@@ -2342,11 +2342,11 @@
           skills: {
             combo1: {
               "1": "Laubschattentanz", "2": "Schneidende Bö", "3": "Peitschende Spiralen",
-              "4": "Schockwelle", "V": "Tritt der Morgendämmerung", "T": "Windwand"
+              "C": "Schockwelle", "V": "Tritt der Morgendämmerung", "T": "Windwand"
             },
             combo2: {
               "1": "Umhüllender Dampf", "2": "Schneidende Salve", "3": "Dampfkugel",
-              "4": "Dampf-Angriff", "V": "Windspirale", "T": "Glühende Böe"
+              "C": "Dampf-Angriff", "V": "Windspirale", "T": "Glühende Böe"
             },
             heal: "Jutsu der Myriaden Handflächen"
           }
@@ -2712,7 +2712,7 @@
     }
 
     function createSkills(cfg) {
-      const KEYS = ["1", "2", "3", "4", "V", "T"];
+      const KEYS = ["1", "2", "3", "C", "V", "T"];
       const byName = {};
       SKILLS.forEach((sk) => { byName[sk.n] = sk; });
       const state = Object.assign({}, cfg.combo1);
