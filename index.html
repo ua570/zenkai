@@ -741,7 +741,7 @@
         radial-gradient(40% 12% at 12% 6%, rgba(120, 86, 46, 0.12), transparent 70%);
     }
 
-    /* Karte: Nebelversteck (Futton) */
+    /* Karte: Siedungsversteck (Futton) */
     .bogen .bogen-card.fx-nebel {
       --accent: #9fd0e8;
       position: relative;
@@ -2005,12 +2005,24 @@
 
     .rot-wrap {
       display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
       align-items: start;
     }
 
     .rot-wrap .bogen-card { margin-bottom: 0; }
+
+    .fav-list { display: grid; gap: 16px; }
+    .fav-block + .fav-block { padding-top: 14px; border-top: 1px solid var(--line); }
+    .fav-title { margin-bottom: 10px; font-weight: 700; color: var(--accent); }
+    .fav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 52px));
+      gap: 10px;
+    }
+    .fav-cell { display: grid; justify-items: center; gap: 5px; }
+    .fav-cell .fav-key { width: 22px; height: 22px; border-radius: 6px; font-size: 0.7rem; }
+    .fav-grid .fav-ico { width: 100%; height: auto; aspect-ratio: 1; }
 
     .rot-bar {
       display: flex;
@@ -2323,23 +2335,20 @@
           rang: "Konin",
           kampfkunst: "Taijutsu",
           chakra: "futon",
-          kekkeiGenkai: { name: "Futton", dorf: "Nebelversteck", stil: "nebel", symbol: "沸" },
+          kekkeiGenkai: { name: "Futton", dorf: "Siedungsversteck", stil: "nebel", symbol: "沸" },
           spezialisierung: "Heiler",
           division: { name: "Militär", trupp: "Zeno" },
-          // skills: leiste = was gerade auf den Tasten liegt, favoriten = Skillmenü rechts, nach Tasten sortiert
+          // skills: combo1/combo2 = Belegung der Tasten, heal = einzelner Heal-Skill
           skills: {
-            leiste: {
+            combo1: {
               "1": "Laubschattentanz", "2": "Schneidende Bö", "3": "Peitschende Spiralen",
-              "4": "Schockwelle", "V": "Jutsu der Myriaden Handflächen", "T": "Windwand"
+              "4": "Schockwelle", "V": "Tritt der Morgendämmerung", "T": "Windwand"
             },
-            favoriten: {
-              "1": ["Laubschattentanz", "Umhüllender Dampf"],
-              "2": ["Schneidende Bö", "Schneidende Salve"],
-              "3": ["Peitschende Spiralen", "Dampfkugel"],
-              "4": ["Schockwelle", "Dampf-Angriff"],
-              "V": ["Tritt der Morgendämmerung", "Windspirale", "Jutsu der Myriaden Handflächen"],
-              "T": ["Windwand", "Glühende Böe"]
-            }
+            combo2: {
+              "1": "Umhüllender Dampf", "2": "Schneidende Salve", "3": "Dampfkugel",
+              "4": "Dampf-Angriff", "V": "Windspirale", "T": "Glühende Böe"
+            },
+            heal: "Jutsu der Myriaden Handflächen"
           }
         }
       },
@@ -2632,7 +2641,7 @@
       "Futon": "Die Chakra-Natur des Windes. Sie schneidet, trägt Schläge weiter und bringt Tempo in jeden Kampf.",
       "Raiton": "Die Chakra-Natur des Blitzes. Sie ist schnell und durchdringend und trifft, bevor der Gegner reagiert.",
       "Doton": "Die Chakra-Natur der Erde. Sie schützt mit festen Mauern und macht das Gelände zur Waffe.",
-      "Futton": "Ein Kekkei Genkai aus dem Nebelversteck. Es verbindet Hitze mit dichtem Dunst, der Gegnern die Orientierung nimmt.",
+      "Futton": "Das Siedungsversteck, ein Kekkei Genkai aus Kirigakure. Es verbindet Hitze mit dichtem Dunst, der Gegnern die Orientierung nimmt.",
       "Deiton": "Ein Kekkei Genkai aus dem Schlammversteck. Es formt Schlamm, der den Boden unsicher macht und Gegner festhält.",
       "Heiler": "Wer heilt, hält das Team am Leben. Das Wissen über Chakra und Körper ist im Kampf genauso viel wert wie ein starker Arm.",
       "Jäger": "Ein Spezialist im Verborgenen, der Spuren liest und Ziele verfolgt. Er greift an, wenn niemand ihn erwartet.",
@@ -2706,7 +2715,7 @@
       const KEYS = ["1", "2", "3", "4", "V", "T"];
       const byName = {};
       SKILLS.forEach((sk) => { byName[sk.n] = sk; });
-      const state = Object.assign({}, cfg.leiste);
+      const state = Object.assign({}, cfg.combo1);
       let hover = null;
 
       const root = el("section", "skills");
@@ -2751,7 +2760,7 @@
         showInfo(byName[name]);
       }
 
-      // ----- Leiste -----
+      // ----- Hauptleiste: hier landen die getauschten Skills -----
       const bar = el("div", "rot-bar");
       KEYS.forEach((k) => {
         const btn = el("button", "slot");
@@ -2771,39 +2780,48 @@
       const reset = el("button", "rot-reset", "Zurücksetzen");
       reset.type = "button";
       reset.addEventListener("click", () => {
-        Object.assign(state, cfg.leiste);
+        Object.assign(state, cfg.combo1);
         render();
         hint.textContent = "Leiste zurückgesetzt.";
       });
 
       const tip = el("p", "rot-tip",
-        "So mache ich es im Spiel: Mit der Maus über das Symbol rechts fahren, die Taste drücken, und der Skill liegt in der Leiste. Probier es hier aus, am Handy tippst du das Symbol einfach an.");
+        "So mache ich es im Spiel: Mit der Maus über das Symbol darunter fahren, die Taste drücken, und der Skill liegt in der Leiste. Probier es hier aus, am Handy tippst du das Symbol einfach an.");
 
       const left = bogenCard("Meine Rotation", bar, info, hint, tip, reset);
       left.classList.add("rot");
 
-      // ----- Favoriten rechts -----
-      const list = el("div", "fav-list");
-      KEYS.forEach((k) => {
-        const row = el("div", "fav-row");
-        row.appendChild(el("span", "fav-key", k));
-        const icons = el("div", "fav-icons");
-        (cfg.favoriten[k] || []).forEach((name) => {
-          const sk = byName[name];
+      // ----- Combo 1, Combo 2 und Heal: waagerecht untereinander -----
+      function favBlock(title, items) {
+        const block = el("div", "fav-block");
+        block.appendChild(el("div", "fav-title", title));
+        const grid = el("div", "fav-grid");
+        items.forEach((it) => {
+          const sk = byName[it.name];
+          const cell = el("div", "fav-cell");
           const btn = el("button", "fav-ico");
           btn.type = "button";
-          btn.title = name;
-          btn.setAttribute("aria-label", name + " in Taste " + k + " legen");
+          btn.title = it.name;
+          btn.setAttribute("aria-label", it.name + " in Taste " + it.key + " legen");
           btn.append(skillIcon(sk), el("span", "rk", sk.r));
-          btn.addEventListener("click", () => setSlot(k, name));
-          btn.addEventListener("mouseenter", () => { hover = name; showInfo(sk); });
-          btn.addEventListener("mouseleave", () => { if (hover === name) hover = null; });
-          icons.appendChild(btn);
-          favButtons.push({ btn, name });
+          btn.addEventListener("click", () => setSlot(it.key, it.name));
+          btn.addEventListener("mouseenter", () => { hover = it.name; showInfo(sk); });
+          btn.addEventListener("mouseleave", () => { if (hover === it.name) hover = null; });
+          cell.appendChild(btn);
+          if (it.label) cell.appendChild(el("span", "fav-key", it.label));
+          grid.appendChild(cell);
+          favButtons.push({ btn, name: it.name });
         });
-        row.appendChild(icons);
-        list.appendChild(row);
-      });
+        block.appendChild(grid);
+        return block;
+      }
+
+      const list = el("div", "fav-list");
+      list.append(
+        favBlock("Combo 1", KEYS.map((k) => ({ key: k, name: cfg.combo1[k], label: k }))),
+        favBlock("Combo 2", KEYS.map((k) => ({ key: k, name: cfg.combo2[k], label: k }))),
+        favBlock("Heal", [{ key: "V", name: cfg.heal }])
+      );
       const right = bogenCard("Favoriten", list);
       right.classList.add("fav");
 
@@ -2844,8 +2862,13 @@
           const pills = [["Chakra", sk.c], ["Abklingzeit", sk.cd + " s"]];
           if (sk.d) pills.push(sk.d);
           pills.forEach((pl) => stats.appendChild(el("span", "sk-stat", pl[0] + " " + pl[1])));
-          KEYS.filter((k) => (cfg.favoriten[k] || []).includes(sk.n))
-            .forEach((k) => stats.appendChild(el("span", "sk-stat sk-key", "Taste " + k)));
+          const tags = [];
+          KEYS.forEach((k) => {
+            if (cfg.combo1[k] === sk.n) tags.push("Combo 1 · " + k);
+            if (cfg.combo2[k] === sk.n) tags.push("Combo 2 · " + k);
+          });
+          if (cfg.heal === sk.n) tags.push("Heal");
+          tags.forEach((t) => stats.appendChild(el("span", "sk-stat sk-key", t)));
 
           const more = el("div", "sk-more");
           if (sk.t) more.appendChild(el("p", "", sk.t));
