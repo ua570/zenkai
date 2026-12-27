@@ -685,7 +685,7 @@
       }
     }
 
-    /* ===== KEKKEI GENKAI: NEBEL UND SCHLAMM ===== */
+    /* ===== KEKKEI GENKAI: DAMPF (SIEDEVERSTECK) UND SCHLAMM ===== */
 
     .bogen .kg-dorf,
     .bogen .tag {
@@ -701,13 +701,13 @@
     }
 
     /* Ganzes Panel */
-    .detail.fx-nebel,
+    .detail.fx-dampf,
     .detail.fx-schlamm {
       position: relative;
       overflow: hidden;
     }
 
-    .detail.fx-nebel::before,
+    .detail.fx-dampf::before,
     .detail.fx-schlamm::before {
       content: "";
       position: absolute;
@@ -715,19 +715,18 @@
       pointer-events: none;
     }
 
-    .detail.fx-nebel {
-      background: linear-gradient(180deg, color-mix(in srgb, #9fc4d6 9%, var(--card)), var(--card) 320px);
+    .detail.fx-dampf {
+      background: linear-gradient(180deg, color-mix(in srgb, #e08a5e 9%, var(--card)), var(--card) 320px);
     }
 
-    .detail.fx-nebel::before {
-      inset: -20% -40%;
-      opacity: 0.55;
+    .detail.fx-dampf::before {
+      inset: 0;
+      opacity: 0.8;
       background:
-        radial-gradient(38% 14% at 18% 12%, rgba(210, 230, 242, 0.22), transparent 70%),
-        radial-gradient(42% 16% at 78% 38%, rgba(200, 225, 240, 0.16), transparent 70%),
-        radial-gradient(40% 14% at 30% 70%, rgba(215, 232, 244, 0.14), transparent 70%),
-        radial-gradient(44% 16% at 85% 92%, rgba(205, 228, 242, 0.16), transparent 70%);
-      animation: nebel-drift 28s ease-in-out infinite alternate;
+        radial-gradient(80% 22% at 50% 108%, rgba(224, 112, 64, 0.30), transparent 70%),
+        radial-gradient(34% 12% at 20% 40%, rgba(235, 240, 245, 0.10), transparent 70%),
+        radial-gradient(38% 14% at 78% 62%, rgba(230, 238, 245, 0.09), transparent 70%);
+      animation: dampf-steigt 14s ease-in-out infinite alternate;
     }
 
     .detail.fx-schlamm {
@@ -741,51 +740,62 @@
         radial-gradient(40% 12% at 12% 6%, rgba(120, 86, 46, 0.12), transparent 70%);
     }
 
-    /* Karte: Siedungsversteck (Futton) */
-    .bogen .bogen-card.fx-nebel {
-      --accent: #9fd0e8;
+    /* Karte: Siedeversteck (Futton): kochender Dampf aus Feuer und Wasser */
+    .bogen .bogen-card.fx-dampf {
+      --accent: #f2a584;
       position: relative;
       overflow: hidden;
-      border-color: rgba(159, 208, 232, 0.45);
-      background: linear-gradient(135deg, #1c2a35, #141d26);
+      border-color: rgba(238, 140, 98, 0.5);
+      background: linear-gradient(165deg, #17262f, #2b1a14);
     }
 
-    .bogen .bogen-card.fx-nebel > *,
+    .bogen .bogen-card.fx-dampf > *,
     .bogen .bogen-card.fx-schlamm > * {
       position: relative;
       z-index: 1;
     }
 
-    .bogen .bogen-card.fx-nebel h3 {
-      color: #bcd9e8;
+    .bogen .bogen-card.fx-dampf h3 {
+      color: #ffc9ad;
     }
 
-    .bogen .bogen-card.fx-nebel::before,
-    .bogen .bogen-card.fx-nebel::after {
+    .bogen .bogen-card.fx-dampf::before,
+    .bogen .bogen-card.fx-dampf::after {
       content: "";
       position: absolute;
-      inset: -30% -40%;
+      inset: 0;
       z-index: 0;
       pointer-events: none;
     }
 
-    .bogen .bogen-card.fx-nebel::before {
+    /* Glut unten, darüber steigt heller Dampf auf */
+    .bogen .bogen-card.fx-dampf::before {
       background:
-        radial-gradient(34% 32% at 18% 55%, rgba(225, 240, 250, 0.30), transparent 70%),
-        radial-gradient(30% 28% at 62% 30%, rgba(210, 232, 246, 0.24), transparent 70%);
-      animation: nebel-drift 16s ease-in-out infinite alternate;
+        radial-gradient(75% 50% at 50% 120%, rgba(232, 104, 56, 0.50), transparent 72%),
+        radial-gradient(34% 26% at 22% 70%, rgba(240, 244, 248, 0.16), transparent 70%),
+        radial-gradient(30% 24% at 72% 45%, rgba(236, 242, 248, 0.13), transparent 70%);
+      animation: dampf-steigt 9s ease-in-out infinite alternate;
     }
 
-    .bogen .bogen-card.fx-nebel::after {
-      background:
-        radial-gradient(32% 30% at 80% 68%, rgba(225, 240, 250, 0.26), transparent 70%),
-        radial-gradient(28% 26% at 40% 85%, rgba(205, 228, 244, 0.20), transparent 70%);
-      animation: nebel-drift 23s ease-in-out infinite alternate-reverse;
+    /* kleine Blasen, die nach oben perlen */
+    .bogen .bogen-card.fx-dampf::after {
+      opacity: 0.55;
+      background-image:
+        radial-gradient(circle, rgba(255, 214, 190, 0.50) 0 2px, transparent 3px),
+        radial-gradient(circle, rgba(200, 228, 244, 0.40) 0 3px, transparent 4px),
+        radial-gradient(circle, rgba(255, 190, 150, 0.40) 0 4px, transparent 5px);
+      background-size: 80px 110px, 130px 150px, 190px 130px;
+      background-position: 0 0, 40px 30px, 70px 10px;
+      animation: dampf-blasen 7s linear infinite;
     }
 
-    @keyframes nebel-drift {
-      from { transform: translateX(-9%); }
-      to { transform: translateX(9%); }
+    @keyframes dampf-steigt {
+      from { transform: translateY(5%); }
+      to { transform: translateY(-6%); }
+    }
+
+    @keyframes dampf-blasen {
+      to { background-position: 0 -110px, 40px -120px, 70px -120px; }
     }
 
     /* Karte: Schlammversteck (Deiton) */
@@ -838,9 +848,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .detail.fx-nebel::before,
-      .bogen .bogen-card.fx-nebel::before,
-      .bogen .bogen-card.fx-nebel::after,
+      .detail.fx-dampf::before,
+      .bogen .bogen-card.fx-dampf::before,
+      .bogen .bogen-card.fx-dampf::after,
       .bogen .bogen-card.fx-schlamm::before,
       .bogen .bogen-card.fx-schlamm::after {
         animation: none;
@@ -2263,7 +2273,7 @@
     <h1>Unsere Charaktere im Zenkai Naruto RP</h1>
 
     <section class="intro">
-      <img class="hero-art" src="images/brueder.webp" width="640" height="683" alt="Shishiro und Sora Norimatsu in Aktion, umgeben von Wind und Nebel sowie Schlamm und Blitzen" decoding="async" onerror="this.remove()">
+      <img class="hero-art" src="images/brueder.webp" width="640" height="683" alt="Shishiro und Sora Norimatsu in Aktion, umgeben von Wind und Dampf sowie Schlamm und Blitzen" decoding="async" onerror="this.remove()">
 
       <p class="lead">Willkommen in Sunagakure!</p>
 
@@ -2344,7 +2354,7 @@
         // Charakterbogen: hier pflegst du die Daten.
         // chakra: null = noch offen, sonst "katon", "suiton", "futon", "raiton" oder "doton"
         // kekkeiGenkai: null = keines, sonst { name, dorf, symbol, stil } (symbol: ein Kanji im Ring)
-        // stil: "nebel" oder "schlamm" (Effekt auf Karte und Panel), weglassen = kein Effekt
+        // stil: "dampf" oder "schlamm" (Effekt auf Karte und Panel), weglassen = kein Effekt
         // division: null = keine, sonst { name: "Militär", trupp: "Zeno" } (trupp ist optional)
         // Einzelne Jutsu stehen bewusst nicht drin, nur Natur und Rang.
         bogen: {
@@ -2352,22 +2362,22 @@
           rang: "Konin",
           kampfkunst: "Taijutsu",
           chakra: "futon",
-          kekkeiGenkai: { name: "Futton", dorf: "Siedungsversteck", stil: "nebel", symbol: "沸" },
+          kekkeiGenkai: { name: "Futton", dorf: "Siedeversteck", stil: "dampf", symbol: "沸" },
           spezialisierung: "Heiler",
           division: { name: "Militär", trupp: "Zeno" },
           // skills: Kategorien mit Skills und ihrer Taste [Skill, Taste]
           skills: {
             kategorien: [
               { id: "main", name: "Main", skills: [
-                ["Laubschattentanz", "1"], ["Schneidende Bö", "2"], ["Peitschende Spiralen", "3"],
-                ["Schockwelle", "C"], ["Tritt der Morgendämmerung", "V"], ["Windwand", "T"]
+                ["Laubschattentanz", "1"], ["Schneidende Bö", "2"], ["Peitschende Spiralen", "C"],
+                ["Schockwelle", "V"], ["Tritt der Morgendämmerung", "R"], ["Windwand", "T"]
               ] },
               { id: "sec", name: "Sec", skills: [
                 ["Umhüllender Dampf", "1"], ["Schneidende Salve", "2"],
-                ["Dampf-Angriff", "C"], ["Windspirale", "V"]
+                ["Dampf-Angriff", "V"], ["Windspirale", "R"]
               ] },
               { id: "rest", name: "Rest", skills: [
-                ["Jutsu der Myriaden Handflächen", "V"], ["Dampfkugel", "3"], ["Glühende Böe", "T"]
+                ["Jutsu der Myriaden Handflächen", "R"], ["Dampfkugel", "C"], ["Glühende Böe", "T"]
               ] }
             ]
           }
@@ -2566,7 +2576,7 @@
 
     const RANKS = ["D", "C", "B", "A", "S"];
 
-    const KG_FARBEN = { nebel: "#9fd0e8", schlamm: "#d6a463" };
+    const KG_FARBEN = { dampf: "#f2a584", schlamm: "#d6a463" };
 
     // Kekkei Genkai im gleichen Aufbau wie die Chakra-Natur: Ring mit Symbol, Name, Dorf
     function kekkeiBlock(kg) {
@@ -2591,7 +2601,7 @@
     }
 
     // Symbole und Farben für Rang und Kampfkunst. Neuen Rang? Einfach hier einen Eintrag ergänzen.
-    // fx: Name des Effekts (nebel, glanz usw. sind in der CSS definiert), weglassen = kein Effekt.
+    // fx: Name des Effekts (dampf, glanz usw. sind in der CSS definiert), weglassen = kein Effekt.
     const RAENGE = {
       "Genin":             { symbol: "下忍", label: "Shinobi-Rang", color: "#9bd08a" },
       "Bestätigter Genin": { symbol: "認",   label: "Shinobi-Rang", color: "#cfd6e6", fx: "bgenin" },
@@ -2662,7 +2672,7 @@
       "Futon": "Die Chakra-Natur des Windes. Sie schneidet, trägt Schläge weiter und bringt Tempo in jeden Kampf.",
       "Raiton": "Die Chakra-Natur des Blitzes. Sie ist schnell und durchdringend und trifft, bevor der Gegner reagiert.",
       "Doton": "Die Chakra-Natur der Erde. Sie schützt mit festen Mauern und macht das Gelände zur Waffe.",
-      "Futton": "Das Siedungsversteck, ein Kekkei Genkai aus Kirigakure. Es verbindet Hitze mit dichtem Dunst, der Gegnern die Orientierung nimmt.",
+      "Futton": "Das Siedeversteck, ein Kekkei Genkai aus Feuer und Wasser. Es erzeugt kochend heißen Dampf, der Gegner verbrüht und ihnen die Sicht nimmt.",
       "Deiton": "Ein Kekkei Genkai aus dem Schlammversteck. Es formt Schlamm, der den Boden unsicher macht und Gegner festhält.",
       "Heiler": "Wer heilt, hält das Team am Leben. Das Wissen über Chakra und Körper ist im Kampf genauso viel wert wie ein starker Arm.",
       "Jäger": "Ein Spezialist im Verborgenen, der Spuren liest und Ziele verfolgt. Er greift an, wenn niemand ihn erwartet.",
@@ -2678,7 +2688,7 @@
     // g = Gruppe (Index in SKILL_GRUPPEN), r = Rang, c = Chakra, cd = Abklingzeit in s,
     // d = Schaden oder Heilung als [Beschriftung, Wert], w = weitere Werte, t = Beschreibung aus dem Spiel
     const SKILL_GRUPPEN = [
-      { name: "Kekkei Genkai: Futton", farbe: "#9fd0e8" },
+      { name: "Kekkei Genkai: Futton", farbe: "#f2a584" },
       { name: "Natur: Futon", farbe: "#6ee7b7" },
       { name: "Weg: Taijutsu", farbe: "#ff8a5c" },
       { name: "Spezialisierung: Heiler", farbe: "#b9f27c" }
@@ -2733,7 +2743,7 @@
     }
 
     function createSkills(cfg) {
-      const KEYS = ["1", "2", "3", "C", "V", "T"];
+      const KEYS = ["1", "2", "C", "V", "R", "T"];
       const byName = {};
       SKILLS.forEach((sk) => { byName[sk.n] = sk; });
       const cloneKats = () => cfg.kategorien.map((c) => ({
@@ -2974,7 +2984,7 @@
       // ----- Tastaturbelegung -----
       const kbImg = el("img");
       kbImg.src = "images/tastatur.webp";
-      kbImg.alt = "Zenkai Tastaturbelegung: 1, 2, 3 Skills, C, V, B Skills, R Rotation, Q Tausch, weitere Tasten für Bewegung, Kampf und Menü";
+      kbImg.alt = "Zenkai Tastaturbelegung mit Skill-Tasten, Bewegung, Kampf, Interaktion und Menü";
       kbImg.loading = "lazy";
       kbImg.decoding = "async";
       const kbLink = el("a", "kb-link");
@@ -3163,7 +3173,7 @@
         detailEl.style.removeProperty("--el");
       }
 
-      detailEl.classList.remove("fx-nebel", "fx-schlamm");
+      detailEl.classList.remove("fx-dampf", "fx-schlamm");
       const stil = character.bogen && character.bogen.kekkeiGenkai
         && character.bogen.kekkeiGenkai.stil;
       if (stil) {
